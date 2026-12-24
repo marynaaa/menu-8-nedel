@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Семейное меню на 8 недель</title>
+<meta name="claude:search" content="План питания на 8 недель для пары, которая худеет вместе: меню по дням с порциями и КБЖУ отдельно для жены и мужа, заготовки обедов, список продуктов с галочками и правила. Переключаются неделя, день и чьи порции показывать; любой продукт в блюде заменяется нажатием, порции и покупки пересчитываются. Светлая страница с малиновой и сине-зелёной плитками калорий. Рацион, диета, meal plan, список покупок.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Идея: тихая «кухонная доска» на шалфейном фоне; вся смелость — в двух цветных плитках с цифрами
+   (малиновая — жена, петролевая — муж). Эти же два цвета ведут каждого через всё меню. */
+:root {
+  --paper: #F1F4EE;
+  --card: #FFFFFF;
+  --ink: #231B2E;
+  --muted: #655E70;
+  --line: #D9DFD5;
+  --her: #B81F55;
+  --her-fill: #C4245C;
+  --her-soft: #FBE9EF;
+  --him: #17627E;
+  --him-fill: #1E6E8C;
+  --him-soft: #E4F1F6;
+  --on-fill: #FFFFFF;
+  --sweet: #8A5A00;
+  --sweet-soft: #FFF2D6;
+  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #17131C; --card: #211B28; --ink: #F1ECF4; --muted: #A9A1B5; --line: #372F41;
+    --her: #FF7FA8; --her-fill: #A81C50; --her-soft: #3A1A28;
+    --him: #6CC7E6; --him-fill: #17607B; --him-soft: #152E38;
+    --sweet: #F2C261; --sweet-soft: #3A2E14;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #17131C; --card: #211B28; --ink: #F1ECF4; --muted: #A9A1B5; --line: #372F41;
+  --her: #FF7FA8; --her-fill: #A81C50; --her-soft: #3A1A28;
+  --him: #6CC7E6; --him-fill: #17607B; --him-soft: #152E38;
+  --sweet: #F2C261; --sweet-soft: #3A2E14;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.55 var(--font-body);
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.6rem, 5.2vw, 2.6rem); line-height: 1.12; }
+h2 { font-size: clamp(1.15rem, 3.4vw, 1.5rem); line-height: 1.2; }
+h3 { font-size: 1.06rem; line-height: 1.3; font-weight: 600; }
+p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--him); outline-offset: 2px; border-radius: 6px; }
+
+/* Шапка */
+.hero { padding: 28px 0 8px; display: grid; gap: 22px; }
+.eyebrow { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.hero-text { display: grid; gap: 12px; align-content: start; }
+.lede { max-width: 60ch; color: var(--muted); font-size: 1.05rem; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { border-radius: 20px; padding: 18px 16px; color: var(--on-fill); display: grid; gap: 6px; align-content: start; min-width: 0; }
+.tile.her { background: var(--her-fill); }
+.tile.him { background: var(--him-fill); }
+.tile .who { font-weight: 600; font-size: .95rem; opacity: .92; }
+.tile .big { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 9vw, 3.2rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.tile .unit { font-size: .9rem; opacity: .92; }
+.tile dl { margin: 8px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+.tile dl div { background: rgba(255,255,255,.16); border-radius: 10px; padding: 5px 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
+.tile dt { font-size: .85rem; opacity: .92; }
+.tile dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tile .goal { margin-top: 6px; font-size: .9rem; opacity: .95; }
+.tile .unit, .tile .goal { overflow-wrap: anywhere; }
+@media (min-width: 600px) {
+  .tile dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .tile dl div { display: block; padding: 6px 8px; }
+  .tile dt { font-size: .72rem; }
+}
+@media (min-width: 860px) and (max-width: 1000px) {
+  .tile dl { grid-template-columns: minmax(0, 1fr); }
+  .tile dl div { display: flex; }
+}
+@media (min-width: 860px) {
+  .hero { grid-template-columns: 1.05fr 1fr; align-items: center; padding-top: 44px; gap: 36px; }
+}
+
+.honest { margin: 18px 0 0; border-left: 4px solid var(--her-fill); background: var(--card); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 16px; }
+.honest p { max-width: 75ch; }
+.honest strong { font-weight: 600; }
+
+/* Навигация */
+.nav { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); margin-top: 22px; }
+.nav .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav .wrap::-webkit-scrollbar { display: none; }
+.nav a { flex: none; padding: 12px 12px; text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--muted); border-bottom: 3px solid transparent; }
+.nav a:hover { color: var(--ink); border-bottom-color: var(--line); }
+
+section { padding: 34px 0 6px; scroll-margin-top: 52px; }
+.sec-head { display: grid; gap: 6px; margin-bottom: 16px; }
+.sec-head p { color: var(--muted); max-width: 68ch; }
+
+/* Ритм дня */
+.rhythm { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.rhythm li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 2px; }
+.rhythm b { font-weight: 600; }
+.rhythm span { color: var(--muted); font-size: .92rem; }
+.rhythm .t { font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+/* Переключатели */
+.controls { display: grid; gap: 12px; margin-bottom: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.row .lbl { font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-right: 4px; min-width: 62px; }
+.chip {
+  font: inherit; font-weight: 600; cursor: pointer; color: var(--ink);
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+  min-width: 44px; min-height: 40px; padding: 6px 14px;
+}
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip.her[aria-pressed="true"] { background: var(--her-fill); border-color: var(--her-fill); color: var(--on-fill); }
+.chip.him[aria-pressed="true"] { background: var(--him-fill); border-color: var(--him-fill); color: var(--on-fill); }
+.weekline { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.weekline h3 { font-family: var(--font-display); font-size: 1rem; }
+.weekline .marks { color: var(--muted); font-size: .93rem; }
+
+/* Итог дня */
+.daysum { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 14px 0; }
+.sum { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 8px; }
+.sum .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.sum .name { font-weight: 600; }
+.sum.her .name, .her-c { color: var(--her); }
+.sum.him .name, .him-c { color: var(--him); }
+.sum .kc { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.sum .kc small { font-family: var(--font-body); font-weight: 400; font-size: .85rem; color: var(--muted); }
+.bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--line); }
+.sum.her .bar i:nth-child(1) { background: var(--her-fill); }
+.sum.her .bar i:nth-child(2) { background: var(--her-fill); opacity: .55; }
+.sum.her .bar i:nth-child(3) { background: var(--her-fill); opacity: .25; }
+.sum.him .bar i:nth-child(1) { background: var(--him-fill); }
+.sum.him .bar i:nth-child(2) { background: var(--him-fill); opacity: .55; }
+.sum.him .bar i:nth-child(3) { background: var(--him-fill); opacity: .25; }
+.bju { display: flex; gap: 14px; flex-wrap: wrap; font-size: .92rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bju b { color: var(--ink); font-weight: 600; }
+
+/* Карточки блюд */
+.meals { display: grid; gap: 12px; }
+@media (min-width: 900px) { .meals { grid-template-columns: 1fr 1fr; align-items: start; } }
+.meal { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.meal.treat { background: var(--sweet-soft); border-color: transparent; }
+.meal .tags { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.slot { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.meal.treat .slot { color: var(--sweet); }
+.badge { font-size: .78rem; font-weight: 600; border: 1px solid var(--line); border-radius: 99px; padding: 1px 9px; color: var(--muted); background: var(--card); }
+.macs { display: grid; gap: 4px; }
+.mac { display: flex; gap: 6px 12px; flex-wrap: wrap; align-items: baseline; font-variant-numeric: tabular-nums; font-size: .93rem; border-radius: 8px; padding: 5px 9px; }
+.mac.her { background: var(--her-soft); }
+.mac.him { background: var(--him-soft); }
+.mac .w { font-weight: 600; min-width: 46px; }
+.mac.her .w { color: var(--her); } .mac.him .w { color: var(--him); }
+.mac .k { font-weight: 600; }
+.mac .rest { color: var(--muted); }
+table.ing { width: 100%; border-collapse: collapse; font-size: .93rem; font-variant-numeric: tabular-nums; }
+table.ing th { text-align: left; font-weight: 600; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 2px 0 4px; }
+table.ing td { padding: 4px 0; border-top: 1px solid var(--line); vertical-align: top; }
+table.ing th.a, table.ing td.a { text-align: right; white-space: nowrap; padding-left: 10px; width: 1%; }
+table.ing th.her { color: var(--her); } table.ing th.him { color: var(--him); }
+details { border-top: 1px solid var(--line); padding-top: 8px; }
+.meal.treat details { border-top-color: rgba(0,0,0,.08); }
+summary { cursor: pointer; font-weight: 600; font-size: .93rem; }
+details p { margin-top: 6px; color: var(--muted); max-width: 65ch; }
+
+/* Заготовки */
+.preps { display: grid; gap: 12px; }
+@media (min-width: 900px) { .preps { grid-template-columns: 1fr 1fr; align-items: start; } }
+.prep .when { font-family: var(--font-display); font-size: .85rem; font-weight: 600; }
+
+/* Покупки */
+.shop-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.btn { font: inherit; font-weight: 600; cursor: pointer; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); border-radius: 10px; padding: 8px 14px; min-height: 40px; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn:hover { opacity: .88; }
+.status { color: var(--muted); font-size: .92rem; }
+.groups { columns: 300px 3; column-gap: 14px; }
+.group { break-inside: avoid; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px; }
+.group h3 { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.item { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; padding: 7px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.item:first-of-type { border-top: 0; }
+.item input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--her-fill); }
+.item .amt { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; white-space: nowrap; }
+.item .hint { display: block; font-weight: 400; font-size: .8rem; color: var(--muted); }
+.item:has(input:checked) .nm, .item:has(input:checked) .amt { color: var(--muted); text-decoration: line-through; }
+.staples { color: var(--muted); max-width: 75ch; }
+
+/* Правила и расчёт */
+.rules { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.rule { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+.rule ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+.rule li::marker { color: var(--muted); }
+.rule.gv { border-color: var(--her-fill); }
+.swap { list-style: none; padding: 0 !important; }
+.swap li { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 5px; font-variant-numeric: tabular-nums; }
+.swap li:first-child { border-top: 0; }
+.calcs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+table.calc { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem; }
+table.calc td { padding: 6px 0; border-top: 1px solid var(--line); vertical-align: top; }
+table.calc tr:first-child td { border-top: 0; }
+table.calc td:last-child { text-align: right; white-space: nowrap; font-weight: 600; padding-left: 10px; }
+table.calc tr.total td { border-top: 2px solid var(--ink); font-weight: 600; }
+.tablewrap { overflow-x: auto; }
+footer { padding: 30px 0 46px; color: var(--muted); font-size: .9rem; }
+footer p { max-width: 75ch; }
+
+/* Замена продукта */
+.swapinfo { margin: 10px 0 0; color: var(--muted); font-size: .93rem; max-width: 70ch; }
+.swapinfo b { color: var(--ink); }
+.link { font: inherit; color: var(--her); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+.swapbtn {
+  font: inherit; color: inherit; background: none; border: 0; padding: 3px 0; margin: 0; cursor: pointer;
+  display: inline-flex; gap: 7px; align-items: flex-start; text-align: left; min-height: 30px;
+}
+.swapbtn svg { flex: none; width: 16px; height: 16px; margin-top: 4px; color: var(--muted); }
+.swapbtn:hover span, .swapbtn:focus-visible span { text-decoration: underline; text-underline-offset: 2px; }
+.swapbtn:hover svg { color: var(--ink); }
+tr.swapped .swapbtn > span { font-weight: 600; }
+tr.swapped .swapbtn svg { color: var(--her); }
+.was { display: block; font-weight: 400; font-size: .8rem; color: var(--muted); text-decoration: none; }
+.rule.him-b { border-color: var(--him-fill); }
+
+dialog#swapdlg {
+  border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--ink);
+  padding: 18px; width: min(440px, calc(100vw - 32px)); max-height: calc(100% - 32px);
+}
+dialog#swapdlg[open] { display: grid; gap: 10px; }
+dialog#swapdlg::backdrop { background: rgba(20, 15, 28, .55); }
+dialog#swapdlg h3 { font-family: var(--font-display); font-size: 1rem; }
+dialog#swapdlg .muted { font-size: .9rem; }
+.opts { display: grid; gap: 8px; }
+.opt {
+  font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%;
+  display: grid; gap: 2px; padding: 10px 12px; min-height: 52px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+}
+.opt:hover { border-color: var(--ink); }
+.opt[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--card); }
+.opt .on { font-weight: 600; }
+.opt .on em { font-style: normal; font-weight: 400; font-size: .8rem; color: var(--muted); margin-left: 4px; }
+.opt .oa { color: var(--muted); font-size: .92rem; }
+
+.swap li b { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">План питания на 8 недель</span>
+      <h1>Худеем вдвоём и едим сладкое каждый день</h1>
+      <p class="lede">Завтрак готовится 10–15 минут, обед достаётся из контейнера, ужин занимает до 20 минут. Вкусняшка есть в каждом дне и уже посчитана в калориях.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile her">
+        <span class="who">Жена</span>
+        <span class="big">1850</span>
+        <span class="unit">ккал в день, 5 приёмов пищи</span>
+        <dl>
+          <div><dt>Белки</dt><dd>120 г</dd></div>
+          <div><dt>Жиры</dt><dd>68 г</dd></div>
+          <div><dt>Углеводы</dt><dd>186 г</dd></div>
+        </dl>
+      </div>
+      <div class="tile him">
+        <span class="who">Муж</span>
+        <span class="big">1800</span>
+        <span class="unit">ккал в день, 4 приёма пищи</span>
+        <dl>
+          <div><dt>Белки</dt><dd>120 г</dd></div>
+          <div><dt>Жиры</dt><dd>65 г</dd></div>
+          <div><dt>Углеводы</dt><dd>180 г</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Разделы">
+  <div class="wrap">
+    <a href="#menu">Меню</a>
+    <a href="#prep">Заготовки</a>
+    <a href="#shopping">Покупки</a>
+    <a href="#rules">Правила</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="rhythm" aria-labelledby="h-rhythm">
+    <div class="sec-head">
+      <h2 id="h-rhythm">Как устроен день</h2>
+      <p>Блюда у вас общие, отличаются порции, а овощи идут только в тарелку жены. У плиты в будни выходит около 30 минут в день, плюс две заготовки в неделю.</p>
+    </div>
+    <ol class="rhythm">
+      <li><span class="t">Утро</span><b>Завтрак</b><span>готовим свежий, 10–15 минут</span></li>
+      <li><span class="t">День</span><b>Обед</b><span>готовый, из контейнера</span></li>
+      <li><span class="t">После обеда</span><b>Вкусняшка</b><span>сладкое или выпечка, около 200 ккал</span></li>
+      <li><span class="t">Вечер</span><b>Ужин</b><span>быстрый, до 20 минут</span></li>
+      <li><span class="t">Перед сном</span><b>Перекус для жены</b><span>белок и медленные углеводы, чтобы не просыпаться голодной</span></li>
+    </ol>
+  </section>
+
+  <section id="menu" aria-labelledby="h-menu">
+    <div class="sec-head">
+      <h2 id="h-menu">Меню</h2>
+      <p>Четыре разных недели идут по кругу: недели 5–8 повторяют недели 1–4, так проще закупаться и готовить. Вес круп, пасты, мяса и рыбы указан в сыром виде. Из рыбы в меню только форель и креветки.</p>
+    </div>
+    <div class="controls">
+      <div class="row"><span class="lbl">Неделя</span><div class="row" id="weeks"></div></div>
+      <div class="row"><span class="lbl">День</span><div class="row" id="days"></div></div>
+      <div class="row"><span class="lbl">Порции</span><div class="row" id="who"></div></div>
+    </div>
+    <div class="weekline" id="weekline"></div>
+    <p class="swapinfo" id="swapinfo"></p>
+    <p class="status" id="syncnote" role="status"></p>
+    <h3 id="daytitle" style="margin-top:18px;font-family:var(--font-display)"></h3>
+    <div class="daysum" id="daysum"></div>
+    <div class="meals" id="meals"></div>
+  </section>
+
+  <section id="prep" aria-labelledby="h-prep">
+    <div class="sec-head">
+      <h2 id="h-prep">Заготовки на выбранную неделю</h2>
+      <p>Два захода к плите закрывают шесть обедов. Овощи жены готовятся отдельно и раскладываются только в её контейнеры. В воскресенье обед свежий: пицца, бургер, шаурма или паста.</p>
+    </div>
+    <div class="preps" id="preps"></div>
+  </section>
+
+  <section id="shopping" aria-labelledby="h-shopping">
+    <div class="sec-head">
+      <h2 id="h-shopping">Список продуктов</h2>
+      <p>Неделя <span id="shopweek" class="num"></span>, <span id="shopfor"></span>. Количество уже округлено вверх. Замены продуктов из меню здесь уже учтены. Отмечайте купленное: галочки и замены сохраняются на этом устройстве. Форель и креветки берите замороженными, бананы и зелень лучше покупать в два захода.</p>
+    </div>
+    <div class="shop-tools">
+      <button class="btn" type="button" id="copy">Скопировать список</button>
+      <button class="btn ghost" type="button" id="reset">Снять все галочки</button>
+      <span class="status" id="shopstatus" role="status"></span>
+    </div>
+    <div class="groups" id="groups"></div>
+    <p class="staples"><b>Всегда дома</b> (в калории не идёт): <span id="staples"></span></p>
+  </section>
+
+  <section id="rules" aria-labelledby="h-rules">
+    <div class="sec-head">
+      <h2 id="h-rules">Правила</h2>
+      <p>Меню работает, только если вокруг него соблюдается несколько простых вещей.</p>
+    </div>
+    <div class="rules">
+      <div class="rule">
+        <h3>Сладкое и мучное остаются</h3>
+        <ul>
+          <li>Одна вкусняшка в день, сразу после обеда или с кофе. После еды сладкого хочется меньше, и сахар в крови не скачет.</li>
+          <li>Вкусняшки взаимозаменяемы. Любая позиция ниже занимает то же место в калориях:</li>
+        </ul>
+        <ul class="swap num" id="swap"></ul>
+        <ul>
+          <li>Хлеб, паста, лаваш, тортилья и блинчики уже есть в меню почти каждый день.</li>
+          <li>Сорвались на торт в гостях? Ничего не отрабатывайте, со следующего приёма пищи просто возвращайтесь в меню.</li>
+        </ul>
+      </div>
+      <div class="rule him-b">
+        <h3>Муж без овощей</h3>
+        <ul>
+          <li>В его порциях овощей нет. Остаются картофель, однородный томатный соус и мелко порезанные лук с морковью внутри блюд. Калории добраны крупой, пастой и мясом.</li>
+          <li>Клетчатку он получает из овсянки, гречки, булгура, цельнозернового хлеба, фруктов и ягод. Фрукт из вкусняшки не пропускать.</li>
+          <li>Без овощей еды на тарелке меньше по объёму, поэтому голод ощущается сильнее. Помогают стакан воды перед едой и яблоко или груша между приёмами (около 70 ккал сверх плана).</li>
+        </ul>
+      </div>
+      <div class="rule">
+        <h3>Движение</h3>
+        <ul>
+          <li><b class="her-c">Жена:</b> силовые тренировки 2–3 раза в неделю и прогулки. Силовые важнее кардио: они берегут мышцы на дефиците.</li>
+          <li><b class="him-c">Муж:</b> 8000 шагов в день обязательно. Без них расход ниже, и вес уходит медленнее.</li>
+        </ul>
+      </div>
+      <div class="rule">
+        <h3>Весы и замеры</h3>
+        <ul>
+          <li>Взвешивание два раза в неделю утром натощак, в одни и те же дни.</li>
+          <li>Смотрите на среднее за две недели. У женщин вес гуляет на 1–1,5 кг из-за воды и цикла.</li>
+          <li>Раз в две недели меряйте талию: она часто уходит, когда весы стоят.</li>
+          <li>В первую неделю уходит около 1 кг воды, дальше примерно по 0,5 кг в неделю.</li>
+        </ul>
+      </div>
+      <div class="rule">
+        <h3>Если вес стоит две недели</h3>
+        <ul>
+          <li>Проверьте невидимое: масло на сковороде «на глаз», кусочки во время готовки, сахар и сиропы в кофе, перекусы вне плана.</li>
+          <li>Взвешивайте крупы и масло хотя бы первую неделю, глаз ошибается на 20–30%.</li>
+          <li><b class="her-c">Жена:</b> калории не урезать, добавить 2000–3000 шагов в день.</li>
+          <li><b class="him-c">Муж:</b> уменьшить гарнир на ужин вдвое (минус 100 ккал).</li>
+        </ul>
+      </div>
+      <div class="rule">
+        <h3>Замены</h3>
+        <ul>
+          <li>Любой продукт в блюде меняется нажатием на него: откроются 3–4 варианта с уже пересчитанной порцией. Калории блюда при этом почти не меняются.</li>
+          <li>Замена действует в этом блюде на всех неделях и сразу попадает в список покупок. Вернуть исходный продукт можно тем же нажатием.</li>
+          <li>Завтрак меняется на любой завтрак, ужин на любой ужин, они близки по калориям.</li>
+          <li>Напитки: вода, чай, кофе без сахара. Сок, лимонад и латте с сиропом считаются вкусняшкой дня.</li>
+          <li>В кафе: белковое блюдо, овощи и один гарнир. Десерт берите вместо вкусняшки, а не вдобавок.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Калории и порции посчитаны под двух конкретных людей и другим могут не подойти. Это не медицинское назначение: при хронических болезнях, беременности или кормлении сначала поговорите с врачом.</p>
+</footer>
+
+<dialog id="swapdlg" aria-labelledby="swap-title">
+  <h3 id="swap-title"></h3>
+  <p class="muted" id="swap-sub"></p>
+  <div class="opts" id="swap-opts"></div>
+  <button type="button" class="btn ghost" id="swap-close">Закрыть</button>
+</dialog>
+
+<script>
+// Данные плана: продукты (на 100 г сырого веса), замены, блюда и расписание недель.
+// Порции в блюдах: [продукт, граммы для жены, граммы для мужа].
+// Ограничения семьи: из рыбы только форель и креветки; муж не ест овощи
+// (кроме картофеля, однородного томатного соуса и мелко порезанных лука и моркови в блюде).
+
+const TARGETS = {
+  her: { kcal: 1850, p: 120, f: 68, c: 186 },
+  him: { kcal: 1800, p: 120, f: 65, c: 180 },
+};
+
+const CATS = [
+  ['meat', 'Мясо и птица'],
+  ['fish', 'Рыба и морепродукты'],
+  ['dairy', 'Молочное и яйца'],
+  ['grain', 'Крупы, паста, хлеб'],
+  ['veg', 'Овощи и зелень'],
+  ['fruit', 'Фрукты и ягоды'],
+  ['pantry', 'Бакалея и консервы'],
+  ['sweet', 'Вкусняшки'],
+];
+
+// k — ккал, p — белки, f — жиры, c — углеводы на 100 г. unit: [название, граммов в штуке]
+const ING = {
+  egg:       { n: 'Яйца', k: 143, p: 12.6, f: 9.5, c: 0.7, cat: 'dairy', unit: ['шт', 55] },
+  milk:      { n: 'Молоко 2,5%', k: 52, p: 2.9, f: 2.5, c: 4.7, cat: 'dairy', ml: true },
+  kefir:     { n: 'Кефир 2,5%', k: 51, p: 2.9, f: 2.5, c: 4, cat: 'dairy', ml: true },
+  yogurt:    { n: 'Греческий йогурт 2% без сахара', k: 73, p: 8, f: 2, c: 4, cat: 'dairy' },
+  curd:      { n: 'Творог 5%', k: 121, p: 17, f: 5, c: 2, cat: 'dairy' },
+  smetana:   { n: 'Сметана 15%', k: 160, p: 2.6, f: 15, c: 3, cat: 'dairy' },
+  cheese:    { n: 'Сыр твёрдый', k: 350, p: 25, f: 27, c: 0, cat: 'dairy' },
+  mozz:      { n: 'Моцарелла', k: 250, p: 18, f: 19, c: 1.5, cat: 'dairy' },
+  feta:      { n: 'Фета или брынза', k: 265, p: 14, f: 21, c: 4, cat: 'dairy' },
+  creamch:   { n: 'Творожный сыр', k: 230, p: 6, f: 21, c: 3, cat: 'dairy' },
+  butter:    { n: 'Сливочное масло', k: 748, p: 0.5, f: 82.5, c: 0.8, cat: 'dairy' },
+
+  chbreast:  { n: 'Куриное филе (грудка)', k: 113, p: 23.5, f: 1.9, c: 0, cat: 'meat' },
+  chthigh:   { n: 'Филе куриного бедра', k: 140, p: 19, f: 7, c: 0, cat: 'meat' },
+  turkey:    { n: 'Филе индейки', k: 115, p: 24, f: 1.5, c: 0, cat: 'meat' },
+  tmince:    { n: 'Фарш из индейки', k: 145, p: 19, f: 7.5, c: 0, cat: 'meat' },
+  bmince:    { n: 'Фарш говяжий', k: 215, p: 18, f: 15, c: 0, cat: 'meat' },
+  ham:       { n: 'Ветчина из индейки', k: 105, p: 17, f: 3.5, c: 1.5, cat: 'meat' },
+
+  trout:     { n: 'Форель, филе', k: 160, p: 20, f: 9, c: 0, cat: 'fish' },
+  shrimp:    { n: 'Креветки очищенные, заморозка', k: 90, p: 19, f: 1.2, c: 0.5, cat: 'fish' },
+
+  oats:      { n: 'Овсяные хлопья', k: 370, p: 12.5, f: 6.5, c: 62, cat: 'grain' },
+  buckwheat: { n: 'Гречка', k: 330, p: 12.6, f: 3.3, c: 62, cat: 'grain' },
+  rice:      { n: 'Рис', k: 345, p: 7, f: 1, c: 77, cat: 'grain' },
+  bulgur:    { n: 'Булгур', k: 342, p: 12, f: 1.3, c: 70, cat: 'grain' },
+  pasta:     { n: 'Паста из твёрдых сортов', k: 348, p: 12, f: 1.5, c: 71, cat: 'grain' },
+  couscous:  { n: 'Кускус', k: 355, p: 12.5, f: 1, c: 73, cat: 'grain' },
+  bread:     { n: 'Хлеб цельнозерновой', k: 240, p: 9, f: 3, c: 44, cat: 'grain' },
+  lavash:    { n: 'Лаваш тонкий', k: 272, p: 9, f: 1.2, c: 56, cat: 'grain' },
+  tortilla:  { n: 'Тортилья пшеничная', k: 306, p: 8.5, f: 7.5, c: 51, cat: 'grain', unit: ['шт', 62] },
+  bun:       { n: 'Булочка для бургера', k: 270, p: 8.5, f: 4.5, c: 49, cat: 'grain', unit: ['шт', 60] },
+  flour:     { n: 'Мука', k: 338, p: 11, f: 1.5, c: 70, cat: 'grain' },
+  granola:   { n: 'Гранола', k: 450, p: 10, f: 17, c: 62, cat: 'grain' },
+
+  potato:    { n: 'Картофель', k: 77, p: 2, f: 0.4, c: 16.5, cat: 'veg' },
+  tomato:    { n: 'Помидоры', k: 20, p: 0.9, f: 0.2, c: 3.7, cat: 'veg' },
+  cucumber:  { n: 'Огурцы', k: 15, p: 0.7, f: 0.1, c: 2.8, cat: 'veg' },
+  pepper:    { n: 'Перец болгарский', k: 27, p: 1, f: 0.2, c: 5.3, cat: 'veg' },
+  lettuce:   { n: 'Салатный микс', k: 17, p: 1.3, f: 0.2, c: 2.5, cat: 'veg' },
+  spinach:   { n: 'Шпинат', k: 23, p: 2.9, f: 0.4, c: 2, cat: 'veg' },
+  broccoli:  { n: 'Брокколи, заморозка', k: 30, p: 2.8, f: 0.4, c: 4, cat: 'veg' },
+  vegmix:    { n: 'Овощная смесь для жарки, заморозка', k: 50, p: 2.5, f: 0.5, c: 8.5, cat: 'veg' },
+  greenbeans:{ n: 'Стручковая фасоль, заморозка', k: 30, p: 2, f: 0.2, c: 4.5, cat: 'veg' },
+  zucchini:  { n: 'Кабачок', k: 24, p: 0.6, f: 0.3, c: 4.6, cat: 'veg' },
+  carrot:    { n: 'Морковь', k: 35, p: 1.3, f: 0.1, c: 7, cat: 'veg' },
+  onion:     { n: 'Лук', k: 41, p: 1.4, f: 0, c: 9, cat: 'veg' },
+  cabbage:   { n: 'Капуста пекинская', k: 16, p: 1.2, f: 0.2, c: 2, cat: 'veg' },
+  mushrooms: { n: 'Шампиньоны', k: 27, p: 4.3, f: 1, c: 0.1, cat: 'veg' },
+  avocado:   { n: 'Авокадо', k: 160, p: 2, f: 14.7, c: 4.5, cat: 'veg' },
+
+  banana:    { n: 'Бананы (вес без кожуры)', k: 95, p: 1.5, f: 0.3, c: 21.8, cat: 'fruit' },
+  apple:     { n: 'Яблоки', k: 48, p: 0.4, f: 0.4, c: 11, cat: 'fruit' },
+  mandarin:  { n: 'Мандарины', k: 43, p: 0.9, f: 0.2, c: 9, cat: 'fruit' },
+  berries:   { n: 'Ягоды, заморозка', k: 43, p: 0.8, f: 0.4, c: 9, cat: 'fruit' },
+
+  passata:   { n: 'Томатная пассата (протёртые томаты)', k: 28, p: 1.4, f: 0.2, c: 5, cat: 'pantry', pack: [500, 'упаковка 500 г'] },
+  oil:       { n: 'Масло оливковое', k: 899, p: 0, f: 99.9, c: 0, cat: 'pantry' },
+  pb:        { n: 'Арахисовая паста', k: 600, p: 25, f: 50, c: 13, cat: 'pantry' },
+  nuts:      { n: 'Орехи (грецкие или миндаль)', k: 620, p: 18, f: 55, c: 12, cat: 'pantry' },
+  honey:     { n: 'Мёд', k: 320, p: 0.5, f: 0, c: 80, cat: 'pantry' },
+
+  dchoc:     { n: 'Тёмный шоколад 70%', k: 560, p: 7.5, f: 41, c: 36, cat: 'sweet' },
+  mchoc:     { n: 'Молочный шоколад', k: 540, p: 7, f: 31, c: 57, cat: 'sweet' },
+  zefir:     { n: 'Зефир', k: 320, p: 0.8, f: 0.1, c: 79, cat: 'sweet', unit: ['шт', 35] },
+  icecream:  { n: 'Пломбир в стаканчике', k: 230, p: 3.7, f: 15, c: 20.5, cat: 'sweet', unit: ['шт', 70] },
+  cookie:    { n: 'Овсяное печенье', k: 440, p: 6.5, f: 16, c: 68, cat: 'sweet', unit: ['шт', 20] },
+  syrok:     { n: 'Сырок глазированный', k: 410, p: 8, f: 26, c: 34, cat: 'sweet', unit: ['шт', 36] },
+  croissant: { n: 'Круассан', k: 406, p: 8.2, f: 21, c: 45.8, cat: 'sweet', unit: ['шт', 60] },
+
+  // ——— Продукты, которые есть только среди замен ———
+  milk1:     { n: 'Молоко 1%', k: 42, p: 3, f: 1, c: 4.7, cat: 'dairy', ml: true },
+  oatmilk:   { n: 'Овсяное молоко без сахара', k: 45, p: 1, f: 1.5, c: 6.5, cat: 'dairy', ml: true },
+  ryazhenka: { n: 'Ряженка 2,5%', k: 54, p: 2.9, f: 2.5, c: 4.2, cat: 'dairy', ml: true },
+  drinkyog:  { n: 'Питьевой йогурт без сахара', k: 55, p: 3, f: 2.5, c: 4.5, cat: 'dairy', ml: true },
+  skyr:      { n: 'Скир', k: 63, p: 11, f: 0.2, c: 4, cat: 'dairy' },
+  natyog:    { n: 'Йогурт натуральный 3%', k: 65, p: 4.5, f: 3, c: 5, cat: 'dairy' },
+  cottage:   { n: 'Творог зернёный 5%', k: 105, p: 12.5, f: 5, c: 2.5, cat: 'dairy' },
+  ricotta:   { n: 'Рикотта', k: 174, p: 11, f: 13, c: 3, cat: 'dairy' },
+  smetana10: { n: 'Сметана 10%', k: 115, p: 3, f: 10, c: 2.9, cat: 'dairy' },
+  suluguni:  { n: 'Сулугуни', k: 290, p: 20, f: 24, c: 0, cat: 'dairy' },
+  ghee:      { n: 'Топлёное масло', k: 892, p: 0.2, f: 99, c: 0, cat: 'dairy' },
+  porklean:  { n: 'Свиная вырезка', k: 142, p: 19.4, f: 7.1, c: 0, cat: 'meat' },
+  beef:      { n: 'Говядина нежирная', k: 158, p: 22, f: 7, c: 0, cat: 'meat' },
+  chmince:   { n: 'Фарш куриный', k: 143, p: 17.4, f: 8.1, c: 0, cat: 'meat' },
+  mixmince:  { n: 'Фарш свино-говяжий', k: 260, p: 17, f: 21, c: 0, cat: 'meat' },
+  buckflakes:{ n: 'Гречневые хлопья', k: 345, p: 11, f: 2.5, c: 68, cat: 'grain' },
+  riceflakes:{ n: 'Рисовые хлопья', k: 360, p: 7, f: 1, c: 79, cat: 'grain' },
+  quinoa:    { n: 'Киноа', k: 368, p: 14, f: 6, c: 57, cat: 'grain' },
+  ricenoodles:{ n: 'Рисовая лапша', k: 350, p: 6, f: 1, c: 80, cat: 'grain' },
+  crispbread:{ n: 'Хлебцы цельнозерновые', k: 310, p: 10, f: 2.5, c: 60, cat: 'grain', unit: ['шт', 10] },
+  ryebread:  { n: 'Хлеб ржаной', k: 215, p: 6.5, f: 1.2, c: 42, cat: 'grain' },
+  pita:      { n: 'Пита', k: 265, p: 9, f: 1.2, c: 54, cat: 'grain' },
+  ciabatta:  { n: 'Чиабатта', k: 260, p: 8.5, f: 3, c: 49, cat: 'grain' },
+  semolina:  { n: 'Манная крупа', k: 333, p: 10.3, f: 1, c: 70.5, cat: 'grain' },
+  riceflour: { n: 'Рисовая мука', k: 360, p: 6, f: 1, c: 80, cat: 'grain' },
+  muesli:    { n: 'Мюсли без сахара', k: 360, p: 10, f: 6, c: 64, cat: 'grain' },
+  sweetpotato:{ n: 'Батат', k: 86, p: 1.6, f: 0.1, c: 20, cat: 'veg' },
+  arugula:   { n: 'Руккола', k: 25, p: 2.6, f: 0.7, c: 2, cat: 'veg' },
+  cauliflower:{ n: 'Цветная капуста', k: 25, p: 1.9, f: 0.3, c: 5, cat: 'veg' },
+  eggplant:  { n: 'Баклажан', k: 24, p: 1.2, f: 0.1, c: 4.5, cat: 'veg' },
+  pumpkin:   { n: 'Тыква', k: 26, p: 1, f: 0.1, c: 6, cat: 'veg' },
+  greenonion:{ n: 'Зелёный лук', k: 20, p: 1.3, f: 0.1, c: 3.2, cat: 'veg' },
+  leek:      { n: 'Лук-порей', k: 33, p: 2, f: 0.2, c: 6.3, cat: 'veg' },
+  whitecabbage:{ n: 'Капуста белокочанная', k: 27, p: 1.8, f: 0.1, c: 4.7, cat: 'veg' },
+  pear:      { n: 'Груши', k: 47, p: 0.4, f: 0.3, c: 10.3, cat: 'fruit' },
+  persimmon: { n: 'Хурма', k: 67, p: 0.5, f: 0.4, c: 15.3, cat: 'fruit' },
+  kiwi:      { n: 'Киви', k: 48, p: 1, f: 0.6, c: 10.3, cat: 'fruit' },
+  orange:    { n: 'Апельсины', k: 43, p: 0.9, f: 0.2, c: 8.1, cat: 'fruit' },
+  cherry:    { n: 'Вишня без косточек, заморозка', k: 50, p: 0.9, f: 0.4, c: 11, cat: 'fruit' },
+  choppedtom:{ n: 'Томаты резаные в собственном соку', k: 24, p: 1.1, f: 0.2, c: 4, cat: 'pantry' },
+  tomatopaste:{ n: 'Томатная паста (развести водой)', k: 80, p: 4, f: 0.5, c: 15, cat: 'pantry' },
+  hummus:    { n: 'Хумус', k: 250, p: 7, f: 18, c: 12, cat: 'pantry' },
+  sunoil:    { n: 'Масло подсолнечное', k: 899, p: 0, f: 99.9, c: 0, cat: 'pantry' },
+  tahini:    { n: 'Тахини', k: 595, p: 17, f: 54, c: 10, cat: 'pantry' },
+  seeds:     { n: 'Тыквенные семечки', k: 560, p: 30, f: 49, c: 5, cat: 'pantry' },
+  cashew:    { n: 'Кешью', k: 600, p: 18, f: 49, c: 22, cat: 'pantry' },
+  maple:     { n: 'Кленовый сироп', k: 260, p: 0, f: 0, c: 67, cat: 'pantry' },
+  jam:       { n: 'Джем или варенье', k: 265, p: 0.4, f: 0.1, c: 65, cat: 'pantry' },
+  sugar:     { n: 'Сахар', k: 399, p: 0, f: 0, c: 99.7, cat: 'pantry' },
+  dates:     { n: 'Финики', k: 280, p: 2.5, f: 0.5, c: 69, cat: 'sweet' },
+  halva:     { n: 'Халва', k: 520, p: 12, f: 30, c: 50, cat: 'sweet' },
+  marmalade: { n: 'Мармелад', k: 320, p: 0.1, f: 0, c: 79, cat: 'sweet' },
+  waffle:    { n: 'Вафли', k: 530, p: 5, f: 30, c: 60, cat: 'sweet' },
+  pastila:   { n: 'Пастила', k: 310, p: 0.5, f: 0, c: 78, cat: 'sweet' },
+  gingerbread:{ n: 'Пряники', k: 350, p: 5, f: 5, c: 72, cat: 'sweet' },
+  cinnabun:  { n: 'Булочка с корицей', k: 340, p: 7, f: 11, c: 53, cat: 'sweet' },
+  puff:      { n: 'Слойка', k: 420, p: 6, f: 24, c: 45, cat: 'sweet' },
+};
+
+// Чем можно заменить каждый продукт меню. Количество замены пересчитывается:
+// лёгкие овощи меняются грамм в грамм, всё остальное по равной калорийности.
+const ALT = {
+  egg: ['curd', 'ham', 'cheese'],
+  milk: ['milk1', 'oatmilk', 'kefir'],
+  kefir: ['ryazhenka', 'drinkyog', 'milk'],
+  yogurt: ['skyr', 'natyog', 'curd', 'kefir'],
+  curd: ['cottage', 'yogurt', 'skyr', 'ricotta'],
+  smetana: ['smetana10', 'yogurt', 'creamch'],
+  cheese: ['mozz', 'suluguni', 'feta', 'creamch'],
+  mozz: ['suluguni', 'cheese', 'feta'],
+  feta: ['mozz', 'cheese', 'creamch'],
+  creamch: ['ricotta', 'smetana', 'feta', 'yogurt'],
+  butter: ['oil', 'ghee', 'smetana'],
+  chbreast: ['turkey', 'chthigh', 'porklean', 'shrimp'],
+  chthigh: ['chbreast', 'turkey', 'porklean', 'beef'],
+  turkey: ['chbreast', 'chthigh', 'porklean', 'beef'],
+  tmince: ['chmince', 'bmince', 'chbreast', 'turkey'],
+  bmince: ['tmince', 'chmince', 'beef', 'mixmince'],
+  ham: ['chbreast', 'turkey', 'egg', 'cheese'],
+  trout: ['shrimp', 'chbreast', 'turkey', 'chthigh'],
+  shrimp: ['trout', 'chbreast', 'turkey'],
+  oats: ['buckflakes', 'riceflakes', 'granola'],
+  buckwheat: ['rice', 'bulgur', 'quinoa', 'pasta'],
+  rice: ['buckwheat', 'bulgur', 'couscous', 'potato'],
+  bulgur: ['rice', 'buckwheat', 'couscous', 'pasta'],
+  pasta: ['ricenoodles', 'rice', 'buckwheat', 'potato'],
+  couscous: ['bulgur', 'rice', 'buckwheat', 'potato'],
+  bread: ['ryebread', 'crispbread', 'lavash', 'tortilla'],
+  lavash: ['tortilla', 'pita', 'bread'],
+  tortilla: ['lavash', 'pita', 'bread'],
+  bun: ['ciabatta', 'bread', 'tortilla', 'lavash'],
+  flour: ['semolina', 'riceflour', 'oats'],
+  granola: ['muesli', 'oats', 'nuts'],
+  potato: ['sweetpotato', 'rice', 'buckwheat', 'pasta'],
+  tomato: ['cucumber', 'pepper', 'lettuce', 'carrot'],
+  cucumber: ['tomato', 'pepper', 'cabbage', 'lettuce'],
+  pepper: ['tomato', 'zucchini', 'carrot', 'cucumber'],
+  lettuce: ['spinach', 'arugula', 'cabbage', 'cucumber'],
+  spinach: ['lettuce', 'arugula', 'broccoli', 'zucchini'],
+  broccoli: ['cauliflower', 'greenbeans', 'zucchini', 'vegmix'],
+  vegmix: ['broccoli', 'greenbeans', 'cauliflower', 'zucchini'],
+  greenbeans: ['broccoli', 'cauliflower', 'zucchini', 'vegmix'],
+  zucchini: ['eggplant', 'pepper', 'broccoli', 'carrot'],
+  carrot: ['pepper', 'zucchini', 'pumpkin'],
+  onion: ['leek', 'greenonion', 'carrot'],
+  cabbage: ['whitecabbage', 'lettuce', 'cucumber', 'carrot'],
+  mushrooms: ['zucchini', 'eggplant', 'pepper', 'broccoli'],
+  avocado: ['creamch', 'hummus', 'feta', 'nuts'],
+  banana: ['pear', 'apple', 'persimmon', 'kiwi'],
+  apple: ['pear', 'mandarin', 'kiwi', 'orange'],
+  mandarin: ['orange', 'apple', 'kiwi', 'pear'],
+  berries: ['cherry', 'kiwi', 'apple', 'mandarin'],
+  passata: ['choppedtom', 'tomatopaste', 'tomato'],
+  oil: ['sunoil', 'butter', 'ghee'],
+  pb: ['nuts', 'tahini', 'dchoc'],
+  nuts: ['pb', 'seeds', 'cashew'],
+  honey: ['maple', 'jam', 'sugar', 'dates'],
+  dchoc: ['mchoc', 'halva', 'marmalade', 'dates'],
+  mchoc: ['dchoc', 'waffle', 'marmalade', 'cookie'],
+  zefir: ['pastila', 'marmalade', 'cookie', 'mchoc'],
+  icecream: ['syrok', 'mchoc', 'zefir'],
+  cookie: ['gingerbread', 'waffle', 'zefir', 'mchoc'],
+  syrok: ['icecream', 'mchoc', 'cookie'],
+  croissant: ['cinnabun', 'puff', 'cookie', 'mchoc'],
+};
+
+// Что всегда есть дома и в расчёт калорий не идёт
+const STAPLES = [
+  'соль, чёрный перец', 'чеснок', 'соевый соус', 'паприка, сухие травы', 'горчица',
+  'разрыхлитель', 'корица, ванилин', 'зелень', 'чай, кофе', 'лимон',
+];
+
+const SLOTS = [
+  ['breakfast', 'Завтрак'],
+  ['lunch', 'Обед'],
+  ['treat', 'Вкусняшка'],
+  ['dinner', 'Ужин'],
+  ['night', 'Перед сном'],
+];
+
+// time — минуты у плиты. batch: обед-заготовка на 3 дня.
+const MEALS = {
+  // ——— Завтраки ———
+  b_omelet: { n: 'Омлет с сыром, тост', time: 10,
+    ing: [['egg', 110, 165], ['cheese', 20, 20], ['tomato', 100, 0], ['butter', 5, 5], ['bread', 60, 70]],
+    how: 'Яйца взбить вилкой с щепоткой соли, вылить на сливочное масло, посыпать тёртым сыром и накрыть крышкой на 3 минуты. Помидоры жена режет себе на тарелку. Хлеб подсушить в тостере.' },
+  b_lazyoats: { n: 'Ленивая овсянка с йогуртом и ягодами', time: 5,
+    ing: [['oats', 45, 50], ['yogurt', 120, 150], ['milk', 100, 100], ['berries', 80, 80], ['honey', 8, 10], ['nuts', 10, 12]],
+    how: 'С вечера смешать в банке хлопья, йогурт и молоко, сверху ягоды прямо из морозилки. Утром добавить мёд и орехи. Готовить не нужно.' },
+  b_oatpancake: { n: 'Овсяноблин с творожным сыром и бананом', time: 10,
+    ing: [['oats', 40, 45], ['egg', 110, 110], ['milk', 30, 40], ['creamch', 20, 25], ['banana', 80, 90]],
+    how: 'Хлопья, яйца и молоко смешать, дать постоять 3 минуты. Жарить как толстый блин на антипригарной сковороде по 2 минуты с каждой стороны. Смазать творожным сыром, выложить банан, сложить пополам.' },
+  b_avotoast: { n: 'Тосты с яйцом: жене с авокадо, мужу с творожным сыром', time: 10,
+    ing: [['bread', 70, 80], ['avocado', 50, 0], ['creamch', 0, 25], ['egg', 110, 165], ['tomato', 80, 0]],
+    how: 'Хлеб подсушить. Жене размять авокадо с солью и каплей лимона, мужу намазать тосты творожным сыром. Сверху яйцо пашот или глазунья на сухой сковороде. Помидоры только жене.' },
+  b_syrniki: { n: 'Сырники со сметаной и ягодами', time: 20,
+    ing: [['curd', 180, 200], ['egg', 25, 30], ['flour', 18, 22], ['honey', 10, 12], ['smetana', 20, 20], ['berries', 80, 80], ['oil', 3, 4]],
+    how: 'Творог размять с яйцом, мукой и ванилином, слепить небольшие шайбы. Обжарить на смазанной маслом сковороде по 3 минуты с каждой стороны под крышкой. Подавать со сметаной, мёдом и ягодами.' },
+  b_shakshuka: { n: 'Шакшука с фетой', time: 15,
+    ing: [['egg', 110, 165], ['passata', 200, 200], ['onion', 30, 30], ['pepper', 60, 0], ['feta', 30, 25], ['oil', 5, 5], ['bread', 40, 40]],
+    how: 'Мелко порезанный лук обжарить 3 минуты, влить пассату, добавить паприку и чеснок, потушить 5 минут. Перец кубиком положить только на половину жены. Сделать лунки, разбить яйца, накрыть на 4 минуты. Сверху раскрошить фету, есть с хлебом.' },
+  b_pancakes: { n: 'Банановые панкейки с йогуртом и ягодами', time: 15,
+    ing: [['banana', 80, 90], ['egg', 110, 110], ['oats', 35, 40], ['yogurt', 60, 80], ['berries', 60, 60], ['honey', 8, 8]],
+    how: 'Банан размять, смешать с яйцами, молотыми хлопьями и щепоткой разрыхлителя. Жарить маленькие панкейки на сухой сковороде по 1,5 минуты с каждой стороны. Сверху йогурт, ягоды и мёд.' },
+  b_croissant: { n: 'Круассан-сэндвич с яичницей и ветчиной', time: 10,
+    ing: [['croissant', 60, 60], ['egg', 110, 165], ['ham', 30, 40], ['lettuce', 20, 0], ['tomato', 50, 0]],
+    how: 'Яйца помешивать на сухой сковороде 2 минуты до мягкого скрэмбла. Круассан разрезать вдоль, подогреть, вложить ветчину и яйца. Жене добавить салат и помидор.' },
+  b_quesadilla: { n: 'Кесадилья с яйцом, сыром и ветчиной', time: 10,
+    ing: [['tortilla', 62, 62], ['egg', 55, 110], ['cheese', 30, 30], ['ham', 50, 50], ['tomato', 60, 0]],
+    how: 'Яйцо взболтать и поджарить тонким омлетом. На половину тортильи выложить сыр, ветчину и омлет, жене ещё помидор. Сложить и прогреть на сухой сковороде по 2 минуты с каждой стороны.' },
+  b_lavashroll: { n: 'Омлет-ролл в лаваше с сыром', time: 10,
+    ing: [['lavash', 60, 60], ['egg', 110, 165], ['cheese', 25, 25], ['spinach', 40, 0], ['butter', 3, 3]],
+    how: 'Омлеты жарить по очереди: для жены сначала минуту припустить шпинат на масле и залить яйцами, для мужа яйца без зелени. Посыпать сыром, накрыть на 2 минуты, переложить на лаваш, свернуть рулетом и подрумянить швом вниз.' },
+  b_hotoats: { n: 'Овсянка на молоке с бананом и арахисовой пастой, яйцо', time: 8,
+    ing: [['oats', 40, 50], ['milk', 200, 200], ['banana', 60, 80], ['pb', 8, 12], ['egg', 55, 55]],
+    how: 'Хлопья варить в молоке 5 минут, помешивая. Сверху банан кружочками, ложка арахисовой пасты, корица. Рядом варёное яйцо, чтобы добрать белок.' },
+
+  // ——— Обеды-заготовки (готовятся на 3 дня) ———
+  l_teriyaki: { n: 'Курица терияки с рисом', time: 40, batch: true,
+    ing: [['chbreast', 150, 190], ['rice', 55, 80], ['broccoli', 150, 0], ['oil', 5, 5], ['honey', 5, 5]],
+    how: 'Рис сварить. Курицу нарезать кубиком, обжарить 6–7 минут, влить соус (соевый соус, мёд, чеснок, 3 ложки воды) и уварить 2 минуты. Брокколи бланшировать 3 минуты и разложить только в контейнеры жены, мужу положить больше риса.' },
+  l_meatballs: { n: 'Тефтели из индейки в томатном соусе с гречкой', time: 45, batch: true,
+    ing: [['tmince', 140, 180], ['buckwheat', 50, 65], ['passata', 100, 120], ['onion', 20, 20], ['carrot', 30, 30], ['smetana', 10, 10], ['oil', 3, 3], ['cucumber', 100, 0]],
+    how: 'Фарш смешать с тёртым луком, солью и перцем, скатать шарики. Мелко натёртую морковь обжарить, влить пассату и сметану, выложить тефтели и тушить под крышкой 20 минут. Соус получается однородным. Гречку сварить. Огурец жена режет в день еды.' },
+  l_plov: { n: 'Плов из булгура с курицей', time: 40, batch: true,
+    ing: [['chthigh', 140, 180], ['bulgur', 55, 70], ['carrot', 50, 50], ['onion', 30, 30], ['oil', 5, 5], ['tomato', 100, 0]],
+    how: 'В глубокой сковороде обжарить курицу кусочками, добавить мелко порезанный лук и тёртую морковь, через 5 минут всыпать булгур, залить водой на палец выше крупы. Соль, паприка, чеснок. Тушить под крышкой 15 минут. Помидор жена режет в день еды.' },
+  l_cutlets: { n: 'Говяжьи котлеты из духовки с гречкой', time: 30, batch: true,
+    ing: [['bmince', 100, 140], ['onion', 20, 20], ['buckwheat', 50, 65], ['smetana', 15, 15], ['oil', 3, 3], ['greenbeans', 150, 0]],
+    how: 'Фарш смешать с тёртым луком, солью и перцем, слепить котлеты, выложить на смазанный противень и смазать сметаной. Духовка 200 °C, 20–25 минут. Гречку сварить. Стручковую фасоль прогреть на сковороде 5 минут и разложить только жене.' },
+  l_bolognese: { n: 'Паста болоньезе из индейки', time: 35, batch: true,
+    ing: [['tmince', 130, 160], ['pasta', 55, 65], ['passata', 120, 120], ['onion', 25, 25], ['carrot', 25, 25], ['cheese', 10, 10], ['oil', 3, 3]],
+    how: 'Мелко порезанный лук и тёртую морковь обжарить, добавить фарш на 5 минут, влить пассату, сухие травы, тушить 15 минут. Пасту сварить до аль денте, смешать с соусом. Сыр натереть при подаче.' },
+  l_traybake: { n: 'Куриные бёдра с картофелем на противне', time: 15, batch: true,
+    ing: [['chthigh', 160, 200], ['potato', 200, 300], ['pepper', 80, 0], ['zucchini', 80, 0], ['oil', 6, 6]],
+    how: 'Картофель дольками и курицу целыми кусками смешать с маслом, солью, паприкой и чесноком, выложить на противень в один слой. Перец и кабачок крупно порезать и положить в отдельный угол для жены. Духовка 200 °C, 40 минут. Руками работы на 15 минут.' },
+  l_soup: { n: 'Суп с фрикадельками из индейки, тост с творожным сыром', time: 35, batch: true,
+    ing: [['tmince', 120, 150], ['potato', 120, 120], ['carrot', 30, 30], ['onion', 20, 20], ['pasta', 20, 25], ['bread', 40, 50], ['creamch', 20, 20]],
+    how: 'В кипящую воду бросить картофель кубиком, тёртую морковь и мелко порезанный лук. Через 10 минут опустить фрикадельки из фарша с солью и перцем, ещё через 7 минут мелкую пасту. Варить 5 минут. Тост намазать сыром при подаче.' },
+  l_creamturkey: { n: 'Индейка в сметанном соусе с рисом', time: 35, batch: true,
+    ing: [['turkey', 150, 190], ['onion', 30, 30], ['smetana', 30, 30], ['oil', 4, 4], ['rice', 50, 70], ['broccoli', 150, 0]],
+    how: 'Индейку нарезать брусочками, обжарить 5 минут и убрать. В той же сковороде обжарить мелко порезанный лук, вернуть мясо, добавить сметану, ложку горчицы и немного воды, тушить 7 минут. Рис сварить. Брокколи бланшировать 3 минуты и разложить только жене.' },
+
+  // ——— Воскресные обеды ———
+  s_pizza: { n: 'Пицца на тортилье с ветчиной', time: 15,
+    ing: [['tortilla', 62, 93], ['mozz', 70, 80], ['passata', 40, 60], ['ham', 50, 80], ['mushrooms', 40, 0], ['tomato', 50, 0], ['lettuce', 50, 0]],
+    how: 'Тортилью смазать пассатой, разложить ветчину и моцареллу. На пиццу жены добавить грибы и помидор. Духовка 220 °C, 7–8 минут. Жене одна пицца и салатный микс, мужу полторы пиццы.' },
+  s_shawarma: { n: 'Домашняя шаурма с курицей', time: 20,
+    ing: [['lavash', 80, 90], ['chbreast', 120, 160], ['cabbage', 60, 0], ['tomato', 60, 0], ['cucumber', 50, 0], ['yogurt', 40, 50], ['cheese', 0, 20], ['oil', 4, 4]],
+    how: 'Курицу нарезать полосками, обжарить с паприкой 7 минут. Соус: йогурт, чеснок, соль. Жене на лаваш соус, капусту, овощи и курицу. Мужу соус, курицу и тёртый сыр. Свернуть и подрумянить на сухой сковороде.' },
+  s_burger: { n: 'Домашний бургер с говяжьей котлетой', time: 20,
+    ing: [['bun', 60, 60], ['bmince', 110, 140], ['cheese', 20, 20], ['tomato', 40, 0], ['lettuce', 20, 0], ['yogurt', 20, 20], ['potato', 0, 100]],
+    how: 'Из фарша с солью слепить плоскую котлету, жарить по 3–4 минуты с каждой стороны, в конце накрыть сыром. Булочку подсушить, смазать соусом из йогурта и горчицы. Жене собрать с салатом и помидором, мужу без овощей и с картофелем дольками из духовки.' },
+  s_shrimppasta: { n: 'Паста с креветками в сливочном соусе', time: 20,
+    ing: [['pasta', 65, 80], ['shrimp', 120, 150], ['creamch', 30, 40], ['tomato', 80, 0], ['oil', 4, 4], ['cheese', 10, 10]],
+    how: 'Пасту сварить, оставить полстакана воды. Чеснок и креветки обжарить 3 минуты, добавить творожный сыр и воду от пасты, перемешать до соуса. Соединить с пастой, посыпать сыром. Помидоры черри жена добавляет себе в тарелку.' },
+
+  // ——— Быстрые ужины ———
+  d_trout: { n: 'Форель на сковороде с кускусом', time: 15,
+    ing: [['trout', 130, 160], ['couscous', 40, 65], ['vegmix', 150, 0], ['oil', 2, 5]],
+    how: 'Кускус залить кипятком 1:1, накрыть на 5 минут. Форель посолить, жарить кожей вниз 4 минуты и 2 минуты с другой стороны. Овощи для жены прогреть на той же сковороде 5 минут. Мужу в кускус добавить масло.' },
+  d_troutpotato: { n: 'Форель с отварным картофелем и сметаной', time: 20,
+    ing: [['trout', 130, 160], ['potato', 220, 300], ['smetana', 15, 20], ['cucumber', 120, 0], ['oil', 3, 3]],
+    how: 'Картофель кубиком варить 12–15 минут. Форель посолить, жарить по 3–4 минуты с каждой стороны, сбрызнуть лимоном. Картофель подать со сметаной и зеленью. Огурцы только жене.' },
+  d_shrimptom: { n: 'Паста с креветками в томатном соусе', time: 15,
+    ing: [['pasta', 60, 80], ['shrimp', 130, 170], ['passata', 120, 120], ['oil', 5, 5], ['cheese', 10, 10]],
+    how: 'Пока варится паста, обжарить чеснок и креветки 2 минуты, влить пассату и прогреть ещё 3 минуты. Смешать с пастой, посыпать сыром.' },
+  d_quesadilla: { n: 'Кесадилья с курицей и сыром', time: 15,
+    ing: [['tortilla', 62, 93], ['chbreast', 100, 120], ['cheese', 30, 30], ['pepper', 50, 0], ['oil', 3, 3]],
+    how: 'Курицу тонкими полосками обжарить 6–7 минут с паприкой. Перец обжарить отдельно для жены. Выложить на половину тортильи с сыром, сложить, прогреть на сухой сковороде до корочки. Жене одна, мужу полторы.' },
+  d_stirfry: { n: 'Курица в соевом соусе с рисом', time: 15,
+    ing: [['chbreast', 130, 170], ['vegmix', 200, 0], ['rice', 45, 85], ['oil', 6, 6]],
+    how: 'Рис сварить. Курицу полосками обжарить на сильном огне 5 минут, добавить соевый соус и чеснок. Порцию мужа снять. К порции жены всыпать замороженные овощи и жарить ещё 5 минут.' },
+  d_turkeysteak: { n: 'Стейк из индейки с гречкой', time: 20,
+    ing: [['turkey', 140, 180], ['buckwheat', 55, 75], ['tomato', 80, 0], ['cucumber', 80, 0], ['lettuce', 30, 0], ['oil', 6, 3], ['butter', 0, 5]],
+    how: 'Гречку сварить (в пакетиках 15 минут). Индейку отбить до толщины 1,5 см, посолить, жарить по 4 минуты с каждой стороны. Жене салат из овощей с маслом, мужу в гречку кусочек сливочного масла.' },
+  d_chickbowl: { n: 'Боул с курицей, рисом и яйцом', time: 15,
+    ing: [['rice', 50, 75], ['chbreast', 110, 150], ['egg', 55, 55], ['avocado', 40, 0], ['cucumber', 100, 0], ['oil', 0, 5]],
+    how: 'Рис сварить, яйцо сварить вкрутую. Курицу полосками обжарить 6 минут с соевым соусом. Собрать в миске: рис, курица, половинки яйца. Жене добавить авокадо и огурец.' },
+  d_khachapuri: { n: 'Ленивое хачапури из лаваша с творогом и сыром', time: 10,
+    ing: [['lavash', 50, 80], ['curd', 80, 120], ['mozz', 30, 40], ['egg', 55, 55], ['tomato', 100, 0], ['cucumber', 100, 0], ['oil', 3, 0]],
+    how: 'Творог размять с яйцом, тёртой моцареллой и солью. Выложить на половину лаваша, накрыть второй половиной, жарить на сухой сковороде под крышкой по 3 минуты с каждой стороны. Жене рядом салат из огурцов и помидоров с маслом.' },
+  d_lavash: { n: 'Горячий лаваш с сыром и ветчиной', time: 10,
+    ing: [['lavash', 70, 100], ['cheese', 30, 45], ['ham', 60, 80], ['tomato', 80, 0], ['lettuce', 60, 0], ['oil', 3, 0]],
+    how: 'На лаваш выложить сыр и ветчину, жене ещё помидор. Свернуть конвертом, прогреть на сухой сковороде по 2 минуты с каждой стороны. Жене салатный микс с маслом.' },
+  d_caprese: { n: 'Курица под моцареллой с булгуром', time: 20,
+    ing: [['chbreast', 130, 170], ['mozz', 30, 40], ['tomato', 80, 0], ['bulgur', 40, 65], ['oil', 4, 4]],
+    how: 'Булгур залить кипятком 1:2 и варить 12 минут. Филе разрезать вдоль пластом, обжарить по 4 минуты с каждой стороны, сверху положить моцареллу (жене ещё ломтики помидора), накрыть крышкой на 2 минуты.' },
+  d_shrimpfry: { n: 'Креветки в чесночном соусе с рисом', time: 15,
+    ing: [['shrimp', 150, 190], ['vegmix', 200, 0], ['rice', 45, 90], ['oil', 6, 6]],
+    how: 'Рис сварить. Креветки обжарить с чесноком и соевым соусом 3 минуты, порцию мужа снять. Для жены на той же сковороде прогреть овощи 5 минут и вернуть её креветки.' },
+  d_creamypasta: { n: 'Сливочная паста с курицей', time: 20,
+    ing: [['pasta', 55, 70], ['chbreast', 110, 150], ['spinach', 50, 0], ['creamch', 30, 35], ['cheese', 10, 10], ['oil', 3, 3]],
+    how: 'Пасту сварить, оставить полстакана воды. Курицу кубиком обжарить 6 минут, добавить творожный сыр и воду от пасты, смешать с пастой. Порцию мужа разложить, в оставшуюся вмешать шпинат и прогреть минуту. Посыпать сыром.' },
+
+  // ——— Вкусняшки ———
+  t_dchoc: { n: 'Тёмный шоколад и яблоко', time: 0,
+    ing: [['dchoc', 20, 20], ['apple', 150, 150]], how: 'Четыре дольки шоколада к чаю или кофе и одно яблоко.' },
+  t_icecream: { n: 'Пломбир в стаканчике и мандарин', time: 0,
+    ing: [['icecream', 70, 70], ['mandarin', 100, 100]], how: 'Один стаканчик пломбира. Мандарин до или после.' },
+  t_zefir: { n: 'Зефир с греческим йогуртом', time: 0,
+    ing: [['zefir', 35, 35], ['yogurt', 100, 100]], how: 'Один зефир и небольшой стакан йогурта: белок растягивает сытость после сладкого.' },
+  t_cookies: { n: 'Овсяное печенье с кофе на молоке', time: 0,
+    ing: [['cookie', 40, 40], ['milk', 50, 50]], how: 'Два печенья и кофе с молоком.' },
+  t_syrok: { n: 'Глазированный сырок и яблоко', time: 0,
+    ing: [['syrok', 36, 36], ['apple', 100, 100]], how: 'Один сырок и небольшое яблоко.' },
+  t_croissant: { n: 'Круассан с кофе', time: 0,
+    ing: [['croissant', 60, 60]], how: 'Один сливочный круассан из пекарни. Кофе без сахара и сиропов.' },
+  t_mchoc: { n: 'Молочный шоколад и мандарины', time: 0,
+    ing: [['mchoc', 25, 25], ['mandarin', 150, 150]], how: 'Четверть плитки шоколада и два мандарина.' },
+  t_pbbanana: { n: 'Банан с арахисовой пастой', time: 0,
+    ing: [['banana', 100, 100], ['pb', 15, 15]], how: 'Банан разрезать вдоль и намазать арахисовой пастой.' },
+
+  // ——— Перед сном (только жене) ———
+  n_curd: { n: 'Творог с ягодами, мёдом и орехами', time: 2,
+    ing: [['curd', 150, 0], ['berries', 80, 0], ['honey', 10, 0], ['nuts', 10, 0]], how: 'Смешать в миске. Ягоды можно разморозить в микроволновке за 30 секунд.' },
+  n_yogurt: { n: 'Йогурт с гранолой и бананом', time: 2,
+    ing: [['yogurt', 200, 0], ['granola', 25, 0], ['banana', 50, 0]], how: 'Йогурт, сверху гранола и половина банана.' },
+  n_toast: { n: 'Тост с творожным сыром и ветчиной, кефир', time: 3,
+    ing: [['bread', 40, 0], ['creamch', 20, 0], ['ham', 40, 0], ['kefir', 250, 0]], how: 'Хлеб подсушить, намазать сыром, сверху ветчина. Стакан кефира.' },
+  n_oats: { n: 'Тёплая овсянка на молоке с бананом', time: 5,
+    ing: [['oats', 35, 0], ['milk', 200, 0], ['banana', 60, 0]], how: 'Хлопья залить молоком, 2 минуты в микроволновке. Сверху банан и корица.' },
+  n_kefirbanana: { n: 'Кефир, банан и арахисовая паста', time: 1,
+    ing: [['kefir', 250, 0], ['banana', 100, 0], ['pb', 10, 0]], how: 'Стакан кефира и банан с ложкой арахисовой пасты.' },
+  n_cheesecake: { n: 'Ленивый чизкейк в стакане', time: 3,
+    ing: [['curd', 120, 0], ['yogurt', 60, 0], ['cookie', 20, 0], ['berries', 50, 0]], how: 'Печенье раскрошить на дно стакана, сверху творог, смешанный с йогуртом и ванилином, затем ягоды.' },
+};
+
+const DAYS = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+const DAYS_SHORT = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+
+// Четыре меню. Недели 5–8 повторяют недели 1–4.
+// День: [завтрак, обед, вкусняшка, ужин, перед сном]
+const MENUS = [
+  { title: 'Терияки и тефтели', prep: ['l_teriyaki', 'l_meatballs'], days: [
+    ['b_omelet', 'l_teriyaki', 't_dchoc', 'd_trout', 'n_curd'],
+    ['b_lazyoats', 'l_teriyaki', 't_zefir', 'd_shrimptom', 'n_toast'],
+    ['b_oatpancake', 'l_teriyaki', 't_cookies', 'd_khachapuri', 'n_kefirbanana'],
+    ['b_avotoast', 'l_meatballs', 't_icecream', 'd_quesadilla', 'n_yogurt'],
+    ['b_syrniki', 'l_meatballs', 't_mchoc', 'd_lavash', 'n_oats'],
+    ['b_pancakes', 'l_meatballs', 't_syrok', 'd_troutpotato', 'n_cheesecake'],
+    ['b_croissant', 's_pizza', 't_pbbanana', 'd_turkeysteak', 'n_curd'],
+  ] },
+  { title: 'Болоньезе и курица на противне', prep: ['l_bolognese', 'l_traybake'], days: [
+    ['b_shakshuka', 'l_bolognese', 't_zefir', 'd_chickbowl', 'n_yogurt'],
+    ['b_hotoats', 'l_bolognese', 't_dchoc', 'd_caprese', 'n_toast'],
+    ['b_avotoast', 'l_bolognese', 't_syrok', 'd_khachapuri', 'n_cheesecake'],
+    ['b_syrniki', 'l_traybake', 't_icecream', 'd_trout', 'n_oats'],
+    ['b_lavashroll', 'l_traybake', 't_mchoc', 'd_shrimptom', 'n_curd'],
+    ['b_quesadilla', 'l_traybake', 't_cookies', 'd_stirfry', 'n_kefirbanana'],
+    ['b_pancakes', 's_shawarma', 't_croissant', 'd_shrimpfry', 'n_oats'],
+  ] },
+  { title: 'Плов и суп с фрикадельками', prep: ['l_plov', 'l_soup'], days: [
+    ['b_oatpancake', 'l_plov', 't_dchoc', 'd_troutpotato', 'n_curd'],
+    ['b_omelet', 'l_plov', 't_icecream', 'd_creamypasta', 'n_kefirbanana'],
+    ['b_lazyoats', 'l_plov', 't_syrok', 'd_lavash', 'n_toast'],
+    ['b_shakshuka', 'l_soup', 't_zefir', 'd_shrimpfry', 'n_yogurt'],
+    ['b_syrniki', 'l_soup', 't_mchoc', 'd_quesadilla', 'n_oats'],
+    ['b_croissant', 'l_soup', 't_pbbanana', 'd_trout', 'n_cheesecake'],
+    ['b_pancakes', 's_burger', 't_cookies', 'd_turkeysteak', 'n_curd'],
+  ] },
+  { title: 'Котлеты и индейка в сметане', prep: ['l_cutlets', 'l_creamturkey'], days: [
+    ['b_lavashroll', 'l_cutlets', 't_zefir', 'd_caprese', 'n_yogurt'],
+    ['b_hotoats', 'l_cutlets', 't_dchoc', 'd_chickbowl', 'n_toast'],
+    ['b_avotoast', 'l_cutlets', 't_cookies', 'd_khachapuri', 'n_curd'],
+    ['b_omelet', 'l_creamturkey', 't_icecream', 'd_shrimptom', 'n_kefirbanana'],
+    ['b_oatpancake', 'l_creamturkey', 't_syrok', 'd_stirfry', 'n_cheesecake'],
+    ['b_pancakes', 'l_creamturkey', 't_mchoc', 'd_troutpotato', 'n_oats'],
+    ['b_quesadilla', 's_shrimppasta', 't_croissant', 'd_lavash', 'n_cheesecake'],
+  ] },
+];
+
+if (typeof module !== 'undefined') module.exports = { TARGETS, CATS, ING, ALT, STAPLES, SLOTS, MEALS, DAYS, DAYS_SHORT, MENUS };
+</script>
+<script>
+// Отрисовка меню, заготовок и списка покупок из данных data.js.
+// Замены продуктов и галочки хранятся в localStorage и, когда доступна общая база (db),
+// синхронизируются между устройствами: коллекции swaps/<блюдо:продукт> и ticks/<неделя:продукт>.
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const WHO = { her: 'Жена', him: 'Муж' };
+  const SWAP_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h9M9.5 2.5 12 5 9.5 7.5M13 11H4M6.5 8.5 4 11l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* без хранилища просто не запоминаем */ } },
+  };
+  const view = Object.assign({ week: 0, day: 0, who: 'both' }, store.get('plan:view', {}));
+  const checked = store.get('plan:shop', {});   // 'неделя:продукт' → 1
+  let swaps = store.get('plan:swaps', {});      // 'блюдо:продукт' → id замены
+  const migrated = store.get('plan:mig', {});
+
+  const people = () => (view.who === 'both' ? ['her', 'him'] : [view.who]);
+  const r = (x) => Math.round(x);
+  const ru = (x, d) => x.toFixed(d).replace('.', ',');
+
+  // ——— Замены ———
+  const isLight = (id) => ING[id].cat === 'veg' && ING[id].k < 60;
+  const sameWeight = (a, b) => isLight(a) && isLight(b);
+
+  // Сколько взять замены: лёгкие овощи грамм в грамм, остальное по равной калорийности.
+  function conv(orig, alt, g) {
+    if (!g) return 0;
+    const b = ING[alt];
+    const x = sameWeight(orig, alt) ? g : g * ING[orig].k / b.k;
+    if (b.unit) return Math.max(0.5, Math.round(x / b.unit[1] * 2) / 2) * b.unit[1];
+    if (x < 10) return Math.max(1, Math.round(x));
+    return Math.round(x / 5) * 5;
+  }
+
+  // Строки блюда с учётом выбранных замен.
+  function rows(mealId) {
+    return MEALS[mealId].ing.map((row) => {
+      const orig = row[0], alt = swaps[mealId + ':' + orig];
+      if (alt && ING[alt] && (ALT[orig] || []).includes(alt)) {
+        return { id: alt, orig, her: conv(orig, alt, row[1]), him: conv(orig, alt, row[2]), swapped: true };
+      }
+      return { id: orig, orig, her: row[1], him: row[2], swapped: false };
+    });
+  }
+
+  function macros(mealId, who) {
+    const t = { k: 0, p: 0, f: 0, c: 0 };
+    for (const row of rows(mealId)) {
+      const g = row[who], x = ING[row.id];
+      t.k += x.k * g / 100; t.p += x.p * g / 100; t.f += x.f * g / 100; t.c += x.c * g / 100;
+    }
+    return t;
+  }
+
+  // Порция в карточке блюда: штуки для штучного, мл для жидкого, иначе граммы.
+  function portion(id, g) {
+    if (!g) return '—';
+    const x = ING[id];
+    if (x.unit) {
+      const n = Math.round(g / x.unit[1] * 2) / 2;
+      const whole = Math.floor(n), half = n - whole > 0;
+      return (whole ? whole : '') + (half ? '½' : '') + ' ' + x.unit[0];
+    }
+    return r(g) + (x.ml ? ' мл' : ' г');
+  }
+
+  // Количество в списке покупок: округляем вверх до удобной упаковки.
+  function buyAmount(id, g) {
+    const x = ING[id];
+    if (x.unit) return Math.ceil(g / x.unit[1] - 0.01) + ' ' + x.unit[0];
+    const step = g > 300 ? 50 : 10;
+    const v = Math.ceil(g / step) * step;
+    if (x.ml) return v >= 1000 ? ru(v / 1000, 1) + ' л' : v + ' мл';
+    return v >= 1000 ? ru(v / 1000, 1) + ' кг' : v + ' г';
+  }
+
+  function badge(m, day) {
+    if (m.batch) return day < 3 ? 'заготовка с воскресенья' : 'заготовка со среды';
+    if (!m.time) return 'без готовки';
+    return m.time + ' мин';
+  }
+
+  function macRow(who, t) {
+    return `<div class="mac ${who}"><span class="w">${WHO[who]}</span><span class="k">${r(t.k)} ккал</span>` +
+      `<span class="rest">Б ${r(t.p)} · Ж ${r(t.f)} · У ${r(t.c)}</span></div>`;
+  }
+
+  function ingTable(mealId, ps, mult) {
+    const head = mult ? '<th class="a">Всего</th>' : ps.map((p) => `<th class="a ${p}">${WHO[p]}</th>`).join('');
+    const body = rows(mealId).filter((row) => ps.some((p) => row[p] > 0)).map((row) => {
+      const cells = mult
+        ? `<td class="a">${buyAmount(row.id, ps.reduce((s, p) => s + row[p], 0) * mult)}</td>`
+        : ps.map((p) => `<td class="a">${portion(row.id, row[p])}</td>`).join('');
+      const was = row.swapped ? `<small class="was">вместо: ${ING[row.orig].n}</small>` : '';
+      return `<tr${row.swapped ? ' class="swapped"' : ''}><td><button type="button" class="swapbtn" data-swap="${mealId}:${row.orig}" ` +
+        `aria-label="Заменить продукт: ${ING[row.id].n}">${SWAP_ICON}<span>${ING[row.id].n}${was}</span></button></td>${cells}</tr>`;
+    }).join('');
+    return `<table class="ing"><thead><tr><th>Продукт</th>${head}</tr></thead><tbody>${body}</tbody></table>`;
+  }
+
+  function renderControls() {
+    $('#weeks').innerHTML = MENUS.concat(MENUS).map((_, i) =>
+      `<button class="chip num" type="button" data-week="${i}" aria-pressed="${i === view.week}" aria-label="Неделя ${i + 1}">${i + 1}</button>`).join('');
+    $('#days').innerHTML = DAYS_SHORT.map((d, i) =>
+      `<button class="chip" type="button" data-day="${i}" aria-pressed="${i === view.day}" aria-label="${DAYS[i]}">${d}</button>`).join('');
+    $('#who').innerHTML = [['both', 'Оба', ''], ['her', 'Жена', 'her'], ['him', 'Муж', 'him']].map(([k, n, c]) =>
+      `<button class="chip ${c}" type="button" data-who="${k}" aria-pressed="${k === view.who}">${n}</button>`).join('');
+    const menu = MENUS[view.week % 4];
+    const repeat = view.week > 3 ? ` <span class="muted">(повтор недели ${view.week - 3})</span>` : '';
+    $('#weekline').innerHTML = `<h3>Неделя ${view.week + 1}. ${menu.title}${repeat}</h3>`;
+    const n = Object.keys(swaps).length;
+    $('#swapinfo').innerHTML = n
+      ? `Замен в меню: <b class="num">${n}</b>. <button type="button" class="link" id="swapreset">Вернуть всё как в плане</button>`
+      : 'Нажмите на любой продукт со значком замены, чтобы выбрать, чем его заменить. Порция и список покупок пересчитаются сами.';
+  }
+
+  function renderDay() {
+    const ids = MENUS[view.week % 4].days[view.day];
+    const ps = people();
+    $('#daytitle').textContent = DAYS[view.day];
+
+    $('#daysum').innerHTML = ps.map((who) => {
+      const t = { k: 0, p: 0, f: 0, c: 0 };
+      ids.forEach((id) => { const m = macros(id, who); t.k += m.k; t.p += m.p; t.f += m.f; t.c += m.c; });
+      const kp = t.p * 4, kf = t.f * 9, kc = t.c * 4, all = kp + kf + kc;
+      return `<div class="sum ${who}"><div class="top"><span class="name">${WHO[who]}, итог дня</span>` +
+        `<span class="kc">${r(t.k)} <small>из ${TARGETS[who].kcal} ккал</small></span></div>` +
+        `<div class="bar" role="img" aria-label="Доля белков, жиров и углеводов в калориях">` +
+        `<i style="width:${kp / all * 100}%"></i><i style="width:${kf / all * 100}%"></i><i style="width:${kc / all * 100}%"></i></div>` +
+        `<div class="bju"><span>Белки <b>${r(t.p)} г</b></span><span>Жиры <b>${r(t.f)} г</b></span><span>Углеводы <b>${r(t.c)} г</b></span></div></div>`;
+    }).join('');
+
+    $('#meals').innerHTML = ids.map((id, i) => {
+      const m = MEALS[id], slot = SLOTS[i];
+      const eaters = ps.filter((p) => m.ing.some((row) => (p === 'her' ? row[1] : row[2]) > 0));
+      if (!eaters.length) return '';
+      const nightNote = slot[0] === 'night' && ps.includes('him')
+        ? '<p class="muted">Только жене. Мужу, если голоден, стакан кефира (около 125 ккал сверх плана).</p>' : '';
+      return `<article class="meal ${slot[0]}"><div class="tags"><span class="slot">${slot[1]}</span><span class="badge">${badge(m, view.day)}</span></div>` +
+        `<h3>${m.n}</h3><div class="macs">${eaters.map((p) => macRow(p, macros(id, p))).join('')}</div>` +
+        ingTable(id, eaters) + nightNote +
+        `<details><summary>Как готовить</summary><p>${m.how}</p></details></article>`;
+    }).join('');
+  }
+
+  function renderPrep() {
+    const menu = MENUS[view.week % 4], ps = people();
+    const when = ['В воскресенье перед началом недели', 'В среду вечером'];
+    const span = ['обеды на понедельник, вторник и среду', 'обеды на четверг, пятницу и субботу'];
+    $('#preps').innerHTML = menu.prep.map((id, i) => {
+      const m = MEALS[id];
+      return `<article class="meal prep"><div class="tags"><span class="when">${when[i]}</span><span class="badge">${m.time} мин у плиты</span></div>` +
+        `<h3>${m.n}</h3><p class="muted">Готовим сразу ${ps.length === 2 ? '6 порций' : '3 порции'}: ${span[i]}. Разложить по контейнерам, хранить в холодильнике до 3 суток.</p>` +
+        ingTable(id, ps, 3) + `<details open><summary>Как готовить</summary><p>${m.how}</p></details></article>`;
+    }).join('');
+  }
+
+  function shoppingTotals() {
+    const sum = {}, ps = people();
+    MENUS[view.week % 4].days.forEach((ids) => ids.forEach((id) => rows(id).forEach((row) => {
+      const g = ps.reduce((s, p) => s + row[p], 0);
+      if (g) sum[row.id] = (sum[row.id] || 0) + g;
+    })));
+    return sum;
+  }
+
+  function renderShop() {
+    const sum = shoppingTotals();
+    $('#shopfor').textContent = view.who === 'both' ? 'на двоих' : view.who === 'her' ? 'только для жены' : 'только для мужа';
+    $('#shopweek').textContent = view.week + 1;
+    $('#groups').innerHTML = CATS.map(([cat, title]) => {
+      const items = Object.keys(sum).filter((id) => ING[id].cat === cat).sort((a, b) => ING[a].n.localeCompare(ING[b].n, 'ru'));
+      if (!items.length) return '';
+      return `<div class="group"><h3>${title}</h3>` + items.map((id) => {
+        const x = ING[id], key = view.week + ':' + id;
+        const hint = x.pack ? `<span class="hint">≈ ${Math.ceil(sum[id] / x.pack[0] - 0.01)} × ${x.pack[1]}</span>` : '';
+        return `<label class="item"><input type="checkbox" id="shop-${view.week}-${id}" data-key="${key}"${checked[key] ? ' checked' : ''}>` +
+          `<span class="nm">${x.n}</span><span class="amt">${buyAmount(id, sum[id])}${hint}</span></label>`;
+      }).join('') + '</div>';
+    }).join('');
+  }
+
+  function shopText() {
+    const sum = shoppingTotals();
+    const lines = [`Продукты на неделю ${view.week + 1} (${$('#shopfor').textContent})`];
+    CATS.forEach(([cat, title]) => {
+      const items = Object.keys(sum).filter((id) => ING[id].cat === cat && !checked[view.week + ':' + id]);
+      if (!items.length) return;
+      lines.push('', title + ':');
+      items.forEach((id) => lines.push('• ' + ING[id].n + ' — ' + buyAmount(id, sum[id])));
+    });
+    return lines.join('\n');
+  }
+
+  function renderSwap() {
+    $('#swap').innerHTML = Object.keys(MEALS).filter((id) => id.startsWith('t_')).map((id) =>
+      `<li><span>${MEALS[id].n}</span><b>${r(macros(id, 'her').k)} ккал</b></li>`).join('');
+  }
+
+  function renderAll() { renderControls(); renderDay(); renderPrep(); renderShop(); renderSwap(); }
+
+  // ——— Окно выбора замены ———
+  const dlg = $('#swapdlg');
+  let swapKey = null;
+
+  function amounts(id, her, him) {
+    const parts = [];
+    if (her) parts.push('Жена ' + portion(id, her));
+    if (him) parts.push('Муж ' + portion(id, him));
+    return parts.join(' · ');
+  }
+
+  function openSwap(key) {
+    const [mealId, orig] = key.split(':');
+    const meal = MEALS[mealId], row = meal && meal.ing.find((x) => x[0] === orig);
+    if (!row || !ALT[orig]) return;
+    swapKey = key;
+    const current = swaps[key] && ALT[orig].includes(swaps[key]) ? swaps[key] : '';
+    $('#swap-title').textContent = 'Чем заменить: ' + ING[orig].n;
+    $('#swap-sub').textContent = 'Блюдо: ' + meal.n + '. Замена действует в этом блюде на всех неделях, порции пересчитаны.';
+    const opt = (id, pick, tag) => `<button type="button" class="opt" data-pick="${pick}" aria-pressed="${pick === current}">` +
+      `<span class="on">${ING[id].n}${tag ? ` <em>${tag}</em>` : ''}</span>` +
+      `<span class="oa num">${amounts(id, pick ? conv(orig, id, row[1]) : row[1], pick ? conv(orig, id, row[2]) : row[2])}</span></button>`;
+    $('#swap-opts').innerHTML = opt(orig, '', 'как в плане') + ALT[orig].map((id) =>
+      opt(id, id, sameWeight(orig, id) ? 'тот же вес' : 'та же калорийность')).join('');
+    if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+  }
+
+  function closeSwap() {
+    swapKey = null;
+    if (typeof dlg.close === 'function' && dlg.open) dlg.close(); else dlg.removeAttribute('open');
+  }
+
+  function setSwap(key, alt) {
+    if (alt) swaps[key] = alt; else delete swaps[key];
+    store.set('plan:swaps', swaps);
+    push('swaps', key, alt ? { to: alt } : null);
+  }
+
+  // ——— Общая база: одинаковые замены и галочки на всех устройствах ———
+  let db = null, tickUnsub = null, tickWeek = -1;
+  const chains = {};
+
+  function syncNote(text) { $('#syncnote').textContent = text; }
+
+  // Записи в один документ идут строго по очереди.
+  function push(coll, id, data) {
+    if (!db) return;
+    const path = coll + '/' + id;
+    chains[path] = (chains[path] || Promise.resolve()).then(() => {
+      const ref = db.doc(path);
+      return data ? ref.set(data) : ref.delete();
+    }).then(() => syncNote(''), () => syncNote('Изменение сохранено только на этом устройстве: записать его для остальных не получилось.'));
+  }
+
+  function subscribeTicks() {
+    if (!db || tickWeek === view.week) return;
+    if (tickUnsub) tickUnsub();
+    const week = tickWeek = view.week, prefix = week + ':';
+    tickUnsub = db.collection('ticks').where('w', '==', week).onSnapshot((snap) => {
+      const fresh = !(snap.metadata && snap.metadata.fromCache);
+      if (!fresh && snap.empty) return;
+      const server = {};
+      snap.docs.forEach((d) => { if (d.id.startsWith(prefix)) server[d.id] = 1; });
+      if (fresh && !migrated['t' + week]) {
+        // Галочки, поставленные до подключения базы, один раз отправляем в неё.
+        migrated['t' + week] = 1; store.set('plan:mig', migrated);
+        Object.keys(checked).forEach((k) => { if (k.startsWith(prefix) && !server[k]) { server[k] = 1; push('ticks', k, { w: week }); } });
+      }
+      Object.keys(checked).forEach((k) => { if (k.startsWith(prefix)) delete checked[k]; });
+      Object.assign(checked, server);
+      store.set('plan:shop', checked);
+      if (week === view.week) renderShop();
+    }, () => { tickWeek = -1; });
+  }
+
+  function subscribeSwaps() {
+    db.collection('swaps').onSnapshot((snap) => {
+      const fresh = !(snap.metadata && snap.metadata.fromCache);
+      if (!fresh && snap.empty) return;
+      const server = {};
+      snap.docs.forEach((d) => { const v = d.data(); if (v && typeof v.to === 'string') server[d.id] = v.to; });
+      if (fresh && !migrated.swaps) {
+        migrated.swaps = 1; store.set('plan:mig', migrated);
+        Object.keys(swaps).forEach((k) => { if (!server[k]) { server[k] = swaps[k]; push('swaps', k, { to: swaps[k] }); } });
+      }
+      swaps = server;
+      store.set('plan:swaps', swaps);
+      renderAll();
+    }, () => {});
+  }
+
+  let syncStarted = false;
+  async function initSync() {
+    if (syncStarted || !(window.claude && typeof window.claude.use === 'function')) return;
+    syncStarted = true;
+    try { db = await window.claude.use('db'); } catch (e) { db = null; }
+    if (!db) return;
+    try { subscribeSwaps(); subscribeTicks(); } catch (e) { /* остаёмся на локальном хранении */ }
+  }
+
+  // ——— События ———
+  document.addEventListener('click', (e) => {
+    if (e.target === dlg) { closeSwap(); return; }
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.swap) { openSwap(b.dataset.swap); return; }
+    if (b.dataset.pick !== undefined) {
+      if (swapKey) setSwap(swapKey, b.dataset.pick);
+      closeSwap(); renderAll(); return;
+    }
+    if (b.id === 'swap-close') { closeSwap(); return; }
+    if (b.id === 'swapreset') {
+      Object.keys(swaps).forEach((k) => setSwap(k, ''));
+      renderAll(); return;
+    }
+    if (b.id === 'copy') {
+      const done = (ok) => { $('#shopstatus').textContent = ok ? 'Список скопирован, вставьте его в заметки или мессенджер.' : 'Не получилось скопировать. Выделите список вручную.'; };
+      try { navigator.clipboard.writeText(shopText()).then(() => done(true), () => done(false)); } catch (err) { done(false); }
+      return;
+    }
+    if (b.id === 'reset') {
+      Object.keys(checked).forEach((k) => { if (k.startsWith(view.week + ':')) { delete checked[k]; push('ticks', k, null); } });
+      store.set('plan:shop', checked); renderShop(); return;
+    }
+    if (b.dataset.week !== undefined) view.week = +b.dataset.week;
+    else if (b.dataset.day !== undefined) view.day = +b.dataset.day;
+    else if (b.dataset.who) view.who = b.dataset.who;
+    else return;
+    store.set('plan:view', view);
+    $('#shopstatus').textContent = '';
+    renderAll();
+    subscribeTicks();
+  });
+
+  dlg.addEventListener('close', () => { swapKey = null; });
+
+  document.addEventListener('change', (e) => {
+    const k = e.target.dataset && e.target.dataset.key;
+    if (!k) return;
+    if (e.target.checked) checked[k] = 1; else delete checked[k];
+    store.set('plan:shop', checked);
+    push('ticks', k, e.target.checked ? { w: +k.split(':')[0] } : null);
+  });
+
+  $('#staples').textContent = STAPLES.join(', ') + '.';
+  renderAll();
+  initSync();
+  window.addEventListener('load', initSync);
+})();
+</script>
+</body>
+</html>
