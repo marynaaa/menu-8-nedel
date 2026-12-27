@@ -269,7 +269,7 @@ dialog#swapdlg .muted { font-size: .9rem; }
     <div class="hero-text">
       <span class="eyebrow">План питания на 8 недель</span>
       <h1>Худеем вдвоём и едим сладкое каждый день</h1>
-      <p class="lede">Завтрак готовится около 10 минут, к нему кофе с молоком и шоколадом. Обед достаётся из контейнера, ужин занимает до 20 минут. Вкусняшка есть в каждом дне и уже посчитана в калориях.</p>
+      <p class="lede">Завтрак готовится около 10 минут, к нему кофе с молоком и молочным шоколадом. Обед достаётся из контейнера, ужин занимает до 20 минут. Вкусняшка есть в каждом дне и уже посчитана в калориях.</p>
     </div>
     <div class="tiles">
       <div class="tile her">
@@ -504,9 +504,7 @@ const ING = {
   cucumber:  { n: 'Огурцы', k: 15, p: 0.7, f: 0.1, c: 2.8, cat: 'veg' },
   pepper:    { n: 'Перец болгарский', k: 27, p: 1, f: 0.2, c: 5.3, cat: 'veg' },
   lettuce:   { n: 'Салатный микс', k: 17, p: 1.3, f: 0.2, c: 2.5, cat: 'veg' },
-  spinach:   { n: 'Шпинат', k: 23, p: 2.9, f: 0.4, c: 2, cat: 'veg' },
-  broccoli:  { n: 'Брокколи, заморозка', k: 30, p: 2.8, f: 0.4, c: 4, cat: 'veg' },
-  vegmix:    { n: 'Овощная смесь для жарки, заморозка', k: 50, p: 2.5, f: 0.5, c: 8.5, cat: 'veg' },
+  vegmix:    { n: 'Овощная смесь для жарки без брокколи, заморозка', k: 50, p: 2.5, f: 0.5, c: 8.5, cat: 'veg' },
   greenbeans:{ n: 'Стручковая фасоль, заморозка', k: 30, p: 2, f: 0.2, c: 4.5, cat: 'veg' },
   zucchini:  { n: 'Кабачок', k: 24, p: 0.6, f: 0.3, c: 4.6, cat: 'veg' },
   carrot:    { n: 'Морковь', k: 35, p: 1.3, f: 0.1, c: 7, cat: 'veg' },
@@ -529,8 +527,6 @@ const ING = {
   dchoc:     { n: 'Тёмный шоколад 70%', k: 560, p: 7.5, f: 41, c: 36, cat: 'sweet' },
   mchoc:     { n: 'Молочный шоколад', k: 540, p: 7, f: 31, c: 57, cat: 'sweet' },
   zefir:     { n: 'Зефир', k: 320, p: 0.8, f: 0.1, c: 79, cat: 'sweet', unit: ['шт', 35] },
-  icecream:  { n: 'Пломбир в стаканчике', k: 230, p: 3.7, f: 15, c: 20.5, cat: 'sweet', unit: ['шт', 70] },
-  cookie:    { n: 'Овсяное печенье', k: 440, p: 6.5, f: 16, c: 68, cat: 'sweet', unit: ['шт', 20] },
   syrok:     { n: 'Сырок глазированный', k: 410, p: 8, f: 26, c: 34, cat: 'sweet', unit: ['шт', 36] },
   croissant: { n: 'Круассан', k: 406, p: 8.2, f: 21, c: 45.8, cat: 'sweet', unit: ['шт', 60] },
 
@@ -634,16 +630,14 @@ const ALT = {
   tomato: ['cucumber', 'pepper', 'lettuce', 'carrot'],
   cucumber: ['tomato', 'pepper', 'cabbage', 'lettuce'],
   pepper: ['tomato', 'zucchini', 'carrot', 'cucumber'],
-  lettuce: ['spinach', 'arugula', 'cabbage', 'cucumber'],
-  spinach: ['lettuce', 'arugula', 'broccoli', 'zucchini'],
-  broccoli: ['cauliflower', 'greenbeans', 'zucchini', 'vegmix'],
-  vegmix: ['broccoli', 'greenbeans', 'cauliflower', 'zucchini'],
-  greenbeans: ['broccoli', 'cauliflower', 'zucchini', 'vegmix'],
-  zucchini: ['eggplant', 'pepper', 'broccoli', 'carrot'],
+  lettuce: ['arugula', 'cabbage', 'cucumber'],
+  vegmix: ['greenbeans', 'cauliflower', 'zucchini', 'pepper'],
+  greenbeans: ['cauliflower', 'zucchini', 'pepper', 'vegmix'],
+  zucchini: ['eggplant', 'pepper', 'carrot'],
   carrot: ['pepper', 'zucchini', 'pumpkin'],
   onion: ['leek', 'greenonion', 'carrot'],
   cabbage: ['whitecabbage', 'lettuce', 'cucumber', 'carrot'],
-  mushrooms: ['zucchini', 'eggplant', 'pepper', 'broccoli'],
+  mushrooms: ['zucchini', 'eggplant', 'pepper'],
   avocado: ['creamch', 'hummus', 'feta', 'nuts'],
   banana: ['pear', 'apple', 'persimmon', 'kiwi'],
   apple: ['pear', 'mandarin', 'kiwi', 'orange'],
@@ -654,13 +648,10 @@ const ALT = {
   pb: ['nuts', 'tahini', 'dchoc'],
   nuts: ['pb', 'seeds', 'cashew'],
   honey: ['maple', 'jam', 'sugar', 'dates'],
-  dchoc: ['mchoc', 'halva', 'marmalade', 'dates'],
-  mchoc: ['dchoc', 'waffle', 'marmalade', 'cookie'],
-  zefir: ['pastila', 'marmalade', 'cookie', 'mchoc'],
-  icecream: ['syrok', 'mchoc', 'zefir'],
-  cookie: ['gingerbread', 'waffle', 'zefir', 'mchoc'],
-  syrok: ['icecream', 'mchoc', 'cookie'],
-  croissant: ['cinnabun', 'puff', 'cookie', 'mchoc'],
+  mchoc: ['dchoc', 'halva', 'waffle', 'marmalade'],
+  zefir: ['mchoc', 'pastila', 'marmalade'],
+  syrok: ['mchoc', 'zefir', 'halva'],
+  croissant: ['mchoc', 'cinnabun', 'puff'],
 };
 
 // Что всегда есть дома и в расчёт калорий не идёт
@@ -694,8 +685,8 @@ const MEALS = {
     ing: [['egg', 110, 165], ['ham', 40, 60], ['bread', 40, 65], ['creamch', 15, 30], ['pepper', 80, 0]],
     how: 'Шинку кубиком прогреть минуту на сухой антипригарной сковороде, влить взбитые яйца и помешивать 2 минуты. Хлеб подсушить и намазать творожным сыром. Перец соломкой только жене.' },
   b_lavashomelet: { n: 'Омлет в лаваше с шинкой и Philadelphia', time: 10,
-    ing: [['lavash', 40, 70], ['egg', 110, 165], ['ham', 30, 45], ['creamch', 20, 20], ['spinach', 40, 0], ['tomato', 60, 0]],
-    how: 'Омлеты жарить по очереди на антипригарной сковороде, в омлет жены добавить шпинат. Лаваш намазать творожным сыром, выложить омлет и шинку, жене ещё помидор. Свернуть и подрумянить швом вниз.' },
+    ing: [['lavash', 40, 70], ['egg', 110, 165], ['ham', 30, 45], ['creamch', 20, 20], ['pepper', 40, 0], ['tomato', 60, 0]],
+    how: 'Омлеты жарить по очереди на антипригарной сковороде, в омлет жены добавить мелко порезанный перец. Лаваш намазать творожным сыром, выложить омлет и шинку, жене ещё помидор. Свернуть и подрумянить швом вниз.' },
   b_bigbreakfast: { n: 'Глазунья с хумусом и тостом: жене с лососем, мужу с шинкой', time: 10,
     ing: [['egg', 110, 165], ['salmon', 30, 0], ['ham', 0, 50], ['hummus', 20, 25], ['bread', 30, 60], ['tomato', 60, 0], ['lettuce', 40, 0]],
     how: 'Яйца поджарить на сухой антипригарной сковороде под крышкой 3 минуты. Хлеб подсушить, намазать хумусом. Жене добавить лосось, помидоры и салат, мужу шинку.' },
@@ -711,13 +702,13 @@ const MEALS = {
 
   // ——— Кофе к завтраку, каждый день, только жене ———
   c_coffee: { n: 'Кофе с молоком и шоколад', time: 3,
-    ing: [['milk', 100, 0], ['dchoc', 10, 0]],
-    how: 'Кофе без сахара с тёплым молоком и две дольки шоколада. Шоколад можно съесть вприкуску или растопить в горячем молоке, получится мокко.' },
+    ing: [['milk', 100, 0], ['mchoc', 10, 0]],
+    how: 'Кофе без сахара с тёплым молоком и две дольки молочного шоколада. Шоколад можно съесть вприкуску или растопить в горячем молоке, получится мокко.' },
 
   // ——— Обеды-заготовки (готовятся на 3 дня) ———
   l_teriyaki: { n: 'Курица терияки с рисом', time: 40, batch: true,
-    ing: [['chbreast', 150, 190], ['rice', 55, 80], ['broccoli', 150, 0], ['oil', 5, 5], ['honey', 5, 5]],
-    how: 'Рис сварить. Курицу нарезать кубиком, обжарить 6–7 минут, влить соус (соевый соус, мёд, чеснок, 3 ложки воды) и уварить 2 минуты. Брокколи бланшировать 3 минуты и разложить только в контейнеры жены, мужу положить больше риса.' },
+    ing: [['chbreast', 150, 190], ['rice', 55, 80], ['pepper', 100, 0], ['zucchini', 80, 0], ['oil', 5, 5], ['honey', 5, 5]],
+    how: 'Рис сварить. Курицу нарезать кубиком, обжарить 6–7 минут, влить соус (соевый соус, мёд, чеснок, 3 ложки воды) и уварить 2 минуты. Перец и кабачок соломкой обжарить отдельно 4 минуты и разложить только в контейнеры жены, мужу положить больше риса.' },
   l_meatballs: { n: 'Тефтели из индейки в томатном соусе с гречкой', time: 45, batch: true,
     ing: [['tmince', 140, 180], ['buckwheat', 50, 65], ['passata', 100, 120], ['onion', 20, 20], ['carrot', 30, 30], ['smetana', 10, 10], ['oil', 3, 3], ['cucumber', 100, 0]],
     how: 'Фарш смешать с тёртым луком, солью и перцем, скатать шарики. Мелко натёртую морковь обжарить, влить пассату и сметану, выложить тефтели и тушить под крышкой 20 минут. Соус получается однородным. Гречку сварить. Огурец жена режет в день еды.' },
@@ -737,8 +728,8 @@ const MEALS = {
     ing: [['tmince', 120, 150], ['potato', 120, 120], ['carrot', 30, 30], ['onion', 20, 20], ['pasta', 20, 25], ['bread', 40, 50], ['creamch', 20, 20]],
     how: 'В кипящую воду бросить картофель кубиком, тёртую морковь и мелко порезанный лук. Через 10 минут опустить фрикадельки из фарша с солью и перцем, ещё через 7 минут мелкую пасту. Варить 5 минут. Тост намазать сыром при подаче.' },
   l_creamturkey: { n: 'Индейка в сметанном соусе с рисом', time: 35, batch: true,
-    ing: [['turkey', 150, 190], ['onion', 30, 30], ['smetana', 30, 30], ['oil', 4, 4], ['rice', 50, 70], ['broccoli', 150, 0]],
-    how: 'Индейку нарезать брусочками, обжарить 5 минут и убрать. В той же сковороде обжарить мелко порезанный лук, вернуть мясо, добавить сметану, ложку горчицы и немного воды, тушить 7 минут. Рис сварить. Брокколи бланшировать 3 минуты и разложить только жене.' },
+    ing: [['turkey', 150, 190], ['onion', 30, 30], ['smetana', 30, 30], ['oil', 4, 4], ['rice', 50, 70], ['cabbage', 100, 0], ['cucumber', 80, 0]],
+    how: 'Индейку нарезать брусочками, обжарить 5 минут и убрать. В той же сковороде обжарить мелко порезанный лук, вернуть мясо, добавить сметану, ложку горчицы и немного воды, тушить 7 минут. Рис сварить. Салат из пекинской капусты и огурца жена режет в день еды.' },
 
   // ——— Воскресные обеды ———
   s_pizza: { n: 'Пицца на тортилье с ветчиной', time: 15,
@@ -789,18 +780,18 @@ const MEALS = {
     ing: [['shrimp', 150, 190], ['vegmix', 200, 0], ['rice', 45, 90], ['oil', 6, 6]],
     how: 'Рис сварить. Креветки обжарить с чесноком и соевым соусом 3 минуты, порцию мужа снять. Для жены на той же сковороде прогреть овощи 5 минут и вернуть её креветки.' },
   d_creamypasta: { n: 'Сливочная паста с курицей', time: 20,
-    ing: [['pasta', 55, 70], ['chbreast', 110, 150], ['spinach', 50, 0], ['creamch', 30, 35], ['cheese', 10, 10], ['oil', 3, 3]],
-    how: 'Пасту сварить, оставить полстакана воды. Курицу кубиком обжарить 6 минут, добавить творожный сыр и воду от пасты, смешать с пастой. Порцию мужа разложить, в оставшуюся вмешать шпинат и прогреть минуту. Посыпать сыром.' },
+    ing: [['pasta', 55, 70], ['chbreast', 110, 150], ['tomato', 100, 0], ['creamch', 30, 35], ['cheese', 10, 10], ['oil', 3, 3]],
+    how: 'Пасту сварить, оставить полстакана воды. Курицу кубиком обжарить 6 минут, добавить творожный сыр и воду от пасты, смешать с пастой. Посыпать сыром. Помидоры черри жена добавляет себе в тарелку.' },
 
   // ——— Вкусняшки ———
-  t_dchoc: { n: 'Тёмный шоколад и яблоко', time: 0,
-    ing: [['dchoc', 20, 20], ['apple', 150, 150]], how: 'Четыре дольки шоколада к чаю или кофе и одно яблоко.' },
-  t_icecream: { n: 'Пломбир в стаканчике и мандарин', time: 0,
-    ing: [['icecream', 70, 70], ['mandarin', 100, 100]], how: 'Один стаканчик пломбира. Мандарин до или после.' },
+  t_mchocapple: { n: 'Молочный шоколад и яблоко', time: 0,
+    ing: [['mchoc', 25, 25], ['apple', 150, 150]], how: 'Четверть плитки шоколада к чаю или кофе и одно яблоко.' },
+  t_mchocnuts: { n: 'Молочный шоколад с орехами', time: 0,
+    ing: [['mchoc', 25, 25], ['nuts', 10, 10]], how: 'Четверть плитки шоколада и небольшая горсть орехов.' },
   t_zefir: { n: 'Зефир с греческим йогуртом', time: 0,
     ing: [['zefir', 35, 35], ['yogurt', 100, 100]], how: 'Один зефир и небольшой стакан йогурта: белок растягивает сытость после сладкого.' },
-  t_cookies: { n: 'Овсяное печенье с кофе на молоке', time: 0,
-    ing: [['cookie', 40, 40], ['milk', 50, 50]], how: 'Два печенья и кофе с молоком.' },
+  t_mchocbanana: { n: 'Банан с молочным шоколадом', time: 0,
+    ing: [['banana', 90, 90], ['mchoc', 20, 20]], how: 'Шоколад растопить в микроволновке за 30 секунд и полить нарезанный банан.' },
   t_syrok: { n: 'Глазированный сырок и яблоко', time: 0,
     ing: [['syrok', 36, 36], ['apple', 100, 100]], how: 'Один сырок и небольшое яблоко.' },
   t_croissant: { n: 'Круассан с кофе', time: 0,
@@ -821,8 +812,8 @@ const MEALS = {
     ing: [['oats', 35, 0], ['milk', 200, 0], ['banana', 60, 0]], how: 'Хлопья залить молоком, 2 минуты в микроволновке. Сверху банан и корица.' },
   n_kefirbanana: { n: 'Кефир, банан и арахисовая паста', time: 1,
     ing: [['kefir', 250, 0], ['banana', 100, 0], ['pb', 10, 0]], how: 'Стакан кефира и банан с ложкой арахисовой пасты.' },
-  n_cheesecake: { n: 'Ленивый чизкейк в стакане', time: 3,
-    ing: [['curd', 120, 0], ['yogurt', 60, 0], ['cookie', 20, 0], ['berries', 50, 0]], how: 'Печенье раскрошить на дно стакана, сверху творог, смешанный с йогуртом и ванилином, затем ягоды.' },
+  n_curdcream: { n: 'Творожный крем с ягодами и молочным шоколадом', time: 3,
+    ing: [['curd', 120, 0], ['yogurt', 60, 0], ['mchoc', 15, 0], ['berries', 50, 0]], how: 'Творог смешать с йогуртом и ванилином, сверху ягоды и натёртый шоколад.' },
 };
 
 const DAYS = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
@@ -832,40 +823,40 @@ const DAYS_SHORT = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 // День: [завтрак, обед, вкусняшка, ужин, перед сном]; кофе добавляется вторым пунктом ниже.
 const MENUS = [
   { title: 'Терияки и тефтели', prep: ['l_teriyaki', 'l_meatballs'], days: [
-    ['b_scramble', 'l_teriyaki', 't_dchoc', 'd_trout', 'n_curd'],
+    ['b_scramble', 'l_teriyaki', 't_mchocapple', 'd_trout', 'n_curd'],
     ['b_salmontoast', 'l_teriyaki', 't_zefir', 'd_shrimptom', 'n_toast'],
-    ['b_hummustoast', 'l_teriyaki', 't_cookies', 'd_khachapuri', 'n_kefirbanana'],
-    ['b_lavashhummus', 'l_meatballs', 't_icecream', 'd_quesadilla', 'n_yogurt'],
+    ['b_hummustoast', 'l_teriyaki', 't_mchocbanana', 'd_khachapuri', 'n_kefirbanana'],
+    ['b_lavashhummus', 'l_meatballs', 't_mchocnuts', 'd_quesadilla', 'n_yogurt'],
     ['b_bigbreakfast', 'l_meatballs', 't_mchoc', 'd_lavash', 'n_oats'],
-    ['b_lavashomelet', 'l_meatballs', 't_syrok', 'd_troutpotato', 'n_cheesecake'],
+    ['b_lavashomelet', 'l_meatballs', 't_syrok', 'd_troutpotato', 'n_curdcream'],
     ['b_syrniki', 's_pizza', 't_pbbanana', 'd_turkeysteak', 'n_curd'],
   ] },
   { title: 'Болоньезе и курица на противне', prep: ['l_bolognese', 'l_traybake'], days: [
     ['b_salmontoast', 'l_bolognese', 't_zefir', 'd_chickbowl', 'n_yogurt'],
-    ['b_lavashhummus', 'l_bolognese', 't_dchoc', 'd_caprese', 'n_toast'],
-    ['b_scramble', 'l_bolognese', 't_syrok', 'd_khachapuri', 'n_cheesecake'],
-    ['b_lavashomelet', 'l_traybake', 't_icecream', 'd_trout', 'n_oats'],
+    ['b_lavashhummus', 'l_bolognese', 't_mchocapple', 'd_caprese', 'n_toast'],
+    ['b_scramble', 'l_bolognese', 't_syrok', 'd_khachapuri', 'n_curdcream'],
+    ['b_lavashomelet', 'l_traybake', 't_mchocnuts', 'd_trout', 'n_oats'],
     ['b_lavashsalmon', 'l_traybake', 't_mchoc', 'd_shrimptom', 'n_curd'],
-    ['b_hummustoast', 'l_traybake', 't_cookies', 'd_stirfry', 'n_kefirbanana'],
+    ['b_hummustoast', 'l_traybake', 't_mchocbanana', 'd_stirfry', 'n_kefirbanana'],
     ['b_pancakes', 's_shawarma', 't_croissant', 'd_shrimpfry', 'n_oats'],
   ] },
   { title: 'Плов и суп с фрикадельками', prep: ['l_plov', 'l_soup'], days: [
-    ['b_lavashhummus', 'l_plov', 't_dchoc', 'd_troutpotato', 'n_curd'],
-    ['b_bigbreakfast', 'l_plov', 't_icecream', 'd_creamypasta', 'n_kefirbanana'],
+    ['b_lavashhummus', 'l_plov', 't_mchocapple', 'd_troutpotato', 'n_curd'],
+    ['b_bigbreakfast', 'l_plov', 't_mchocnuts', 'd_creamypasta', 'n_kefirbanana'],
     ['b_hummustoast', 'l_plov', 't_syrok', 'd_lavash', 'n_toast'],
     ['b_salmontoast', 'l_soup', 't_zefir', 'd_shrimpfry', 'n_yogurt'],
     ['b_scramble', 'l_soup', 't_mchoc', 'd_quesadilla', 'n_oats'],
-    ['b_lavashomelet', 'l_soup', 't_pbbanana', 'd_trout', 'n_cheesecake'],
-    ['b_syrniki', 's_burger', 't_cookies', 'd_turkeysteak', 'n_curd'],
+    ['b_lavashomelet', 'l_soup', 't_pbbanana', 'd_trout', 'n_curdcream'],
+    ['b_syrniki', 's_burger', 't_mchocbanana', 'd_turkeysteak', 'n_curd'],
   ] },
   { title: 'Котлеты и индейка в сметане', prep: ['l_cutlets', 'l_creamturkey'], days: [
     ['b_lavashomelet', 'l_cutlets', 't_zefir', 'd_caprese', 'n_yogurt'],
-    ['b_lavashsalmon', 'l_cutlets', 't_dchoc', 'd_chickbowl', 'n_toast'],
-    ['b_scramble', 'l_cutlets', 't_cookies', 'd_khachapuri', 'n_curd'],
-    ['b_hummustoast', 'l_creamturkey', 't_icecream', 'd_shrimptom', 'n_kefirbanana'],
-    ['b_bigbreakfast', 'l_creamturkey', 't_syrok', 'd_stirfry', 'n_cheesecake'],
+    ['b_lavashsalmon', 'l_cutlets', 't_mchocapple', 'd_chickbowl', 'n_toast'],
+    ['b_scramble', 'l_cutlets', 't_mchocbanana', 'd_khachapuri', 'n_curd'],
+    ['b_hummustoast', 'l_creamturkey', 't_mchocnuts', 'd_shrimptom', 'n_kefirbanana'],
+    ['b_bigbreakfast', 'l_creamturkey', 't_syrok', 'd_stirfry', 'n_curdcream'],
     ['b_lavashhummus', 'l_creamturkey', 't_mchoc', 'd_troutpotato', 'n_oats'],
-    ['b_pancakes', 's_shrimppasta', 't_croissant', 'd_lavash', 'n_cheesecake'],
+    ['b_pancakes', 's_shrimppasta', 't_croissant', 'd_lavash', 'n_curdcream'],
   ] },
 ];
 
