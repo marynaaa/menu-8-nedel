@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заготовки для малышки 9+ месяцев</title>
+<meta name="claude:search" content="План заготовок детской еды с 9 месяцев на две недели: поминутная готовка за 3 часа, 11 рецептов кашами и кусочками без соли и сахара, меню на 14 дней, учёт порций в морозилке, список продуктов и правила безопасности. Дни и покупки отмечаются галочками. Светлая страница, прикорм, baby meal prep, freezer meals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Идея: тихая «кухонная доска» на шалфейном фоне; вся смелость — в двух цветных плитках с цифрами
+   (малиновая — жена, петролевая — муж). Эти же два цвета ведут каждого через всё меню. */
+:root {
+  --paper: #F1F4EE;
+  --card: #FFFFFF;
+  --ink: #231B2E;
+  --muted: #655E70;
+  --line: #D9DFD5;
+  --her: #B81F55;
+  --her-fill: #C4245C;
+  --her-soft: #FBE9EF;
+  --him: #17627E;
+  --him-fill: #1E6E8C;
+  --him-soft: #E4F1F6;
+  --on-fill: #FFFFFF;
+  --sweet: #8A5A00;
+  --sweet-soft: #FFF2D6;
+  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #17131C; --card: #211B28; --ink: #F1ECF4; --muted: #A9A1B5; --line: #372F41;
+    --her: #FF7FA8; --her-fill: #A81C50; --her-soft: #3A1A28;
+    --him: #6CC7E6; --him-fill: #17607B; --him-soft: #152E38;
+    --sweet: #F2C261; --sweet-soft: #3A2E14;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #17131C; --card: #211B28; --ink: #F1ECF4; --muted: #A9A1B5; --line: #372F41;
+  --her: #FF7FA8; --her-fill: #A81C50; --her-soft: #3A1A28;
+  --him: #6CC7E6; --him-fill: #17607B; --him-soft: #152E38;
+  --sweet: #F2C261; --sweet-soft: #3A2E14;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.55 var(--font-body);
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.6rem, 5.2vw, 2.6rem); line-height: 1.12; }
+h2 { font-size: clamp(1.15rem, 3.4vw, 1.5rem); line-height: 1.2; }
+h3 { font-size: 1.06rem; line-height: 1.3; font-weight: 600; }
+p { margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--him); outline-offset: 2px; border-radius: 6px; }
+
+/* Шапка */
+.hero { padding: 28px 0 8px; display: grid; gap: 22px; }
+.eyebrow { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.hero-text { display: grid; gap: 12px; align-content: start; }
+.lede { max-width: 60ch; color: var(--muted); font-size: 1.05rem; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { border-radius: 20px; padding: 18px 16px; color: var(--on-fill); display: grid; gap: 6px; align-content: start; min-width: 0; }
+.tile.her { background: var(--her-fill); }
+.tile.him { background: var(--him-fill); }
+.tile .who { font-weight: 600; font-size: .95rem; opacity: .92; }
+.tile .big { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 9vw, 3.2rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.tile .unit { font-size: .9rem; opacity: .92; }
+.tile dl { margin: 8px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+.tile dl div { background: rgba(255,255,255,.16); border-radius: 10px; padding: 5px 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
+.tile dt { font-size: .85rem; opacity: .92; }
+.tile dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tile .goal { margin-top: 6px; font-size: .9rem; opacity: .95; }
+.tile .unit, .tile .goal { overflow-wrap: anywhere; }
+@media (min-width: 600px) {
+  .tile dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .tile dl div { display: block; padding: 6px 8px; }
+  .tile dt { font-size: .72rem; }
+}
+@media (min-width: 860px) and (max-width: 1000px) {
+  .tile dl { grid-template-columns: minmax(0, 1fr); }
+  .tile dl div { display: flex; }
+}
+@media (min-width: 860px) {
+  .hero { grid-template-columns: 1.05fr 1fr; align-items: center; padding-top: 44px; gap: 36px; }
+}
+
+.honest { margin: 18px 0 0; border-left: 4px solid var(--her-fill); background: var(--card); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 16px; }
+.honest p { max-width: 75ch; }
+.honest strong { font-weight: 600; }
+
+/* Навигация */
+.nav { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); margin-top: 22px; }
+.nav .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav .wrap::-webkit-scrollbar { display: none; }
+.nav a { flex: none; padding: 12px 12px; text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--muted); border-bottom: 3px solid transparent; }
+.nav a:hover { color: var(--ink); border-bottom-color: var(--line); }
+
+section { padding: 34px 0 6px; scroll-margin-top: 52px; }
+.sec-head { display: grid; gap: 6px; margin-bottom: 16px; }
+.sec-head p { color: var(--muted); max-width: 68ch; }
+
+/* Ритм дня */
+.rhythm { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.rhythm li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 2px; }
+.rhythm b { font-weight: 600; }
+.rhythm span { color: var(--muted); font-size: .92rem; }
+.rhythm .t { font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+/* Переключатели */
+.controls { display: grid; gap: 12px; margin-bottom: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.row .lbl { font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-right: 4px; min-width: 62px; }
+.chip {
+  font: inherit; font-weight: 600; cursor: pointer; color: var(--ink);
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+  min-width: 44px; min-height: 40px; padding: 6px 14px;
+}
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip.her[aria-pressed="true"] { background: var(--her-fill); border-color: var(--her-fill); color: var(--on-fill); }
+.chip.him[aria-pressed="true"] { background: var(--him-fill); border-color: var(--him-fill); color: var(--on-fill); }
+.weekline { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.weekline h3 { font-family: var(--font-display); font-size: 1rem; }
+.weekline .marks { color: var(--muted); font-size: .93rem; }
+
+/* Итог дня */
+.daysum { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 14px 0; }
+.sum { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 8px; }
+.sum .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.sum .name { font-weight: 600; }
+.sum.her .name, .her-c { color: var(--her); }
+.sum.him .name, .him-c { color: var(--him); }
+.sum .kc { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.sum .kc small { font-family: var(--font-body); font-weight: 400; font-size: .85rem; color: var(--muted); }
+.bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--line); }
+.sum.her .bar i:nth-child(1) { background: var(--her-fill); }
+.sum.her .bar i:nth-child(2) { background: var(--her-fill); opacity: .55; }
+.sum.her .bar i:nth-child(3) { background: var(--her-fill); opacity: .25; }
+.sum.him .bar i:nth-child(1) { background: var(--him-fill); }
+.sum.him .bar i:nth-child(2) { background: var(--him-fill); opacity: .55; }
+.sum.him .bar i:nth-child(3) { background: var(--him-fill); opacity: .25; }
+.bju { display: flex; gap: 14px; flex-wrap: wrap; font-size: .92rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bju b { color: var(--ink); font-weight: 600; }
+
+/* Карточки блюд */
+.meals { display: grid; gap: 12px; }
+@media (min-width: 900px) { .meals { grid-template-columns: 1fr 1fr; align-items: start; } }
+.meal { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.meal.treat { background: var(--sweet-soft); border-color: transparent; }
+.meal .tags { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.slot { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.meal.treat .slot { color: var(--sweet); }
+.badge { font-size: .78rem; font-weight: 600; border: 1px solid var(--line); border-radius: 99px; padding: 1px 9px; color: var(--muted); background: var(--card); }
+.macs { display: grid; gap: 4px; }
+.mac { display: flex; gap: 6px 12px; flex-wrap: wrap; align-items: baseline; font-variant-numeric: tabular-nums; font-size: .93rem; border-radius: 8px; padding: 5px 9px; }
+.mac.her { background: var(--her-soft); }
+.mac.him { background: var(--him-soft); }
+.mac .w { font-weight: 600; min-width: 46px; }
+.mac.her .w { color: var(--her); } .mac.him .w { color: var(--him); }
+.mac .k { font-weight: 600; }
+.mac .rest { color: var(--muted); }
+table.ing { width: 100%; border-collapse: collapse; font-size: .93rem; font-variant-numeric: tabular-nums; }
+table.ing th { text-align: left; font-weight: 600; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 2px 0 4px; }
+table.ing td { padding: 4px 0; border-top: 1px solid var(--line); vertical-align: top; }
+table.ing th.a, table.ing td.a { text-align: right; white-space: nowrap; padding-left: 10px; width: 1%; }
+table.ing th.her { color: var(--her); } table.ing th.him { color: var(--him); }
+details { border-top: 1px solid var(--line); padding-top: 8px; }
+.meal.treat details { border-top-color: rgba(0,0,0,.08); }
+summary { cursor: pointer; font-weight: 600; font-size: .93rem; }
+details p { margin-top: 6px; color: var(--muted); max-width: 65ch; }
+
+/* Заготовки */
+.preps { display: grid; gap: 12px; }
+@media (min-width: 900px) { .preps { grid-template-columns: 1fr 1fr; align-items: start; } }
+.prep .when { font-family: var(--font-display); font-size: .85rem; font-weight: 600; }
+
+/* Покупки */
+.shop-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.btn { font: inherit; font-weight: 600; cursor: pointer; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); border-radius: 10px; padding: 8px 14px; min-height: 40px; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn:hover { opacity: .88; }
+.status { color: var(--muted); font-size: .92rem; }
+.groups { columns: 300px 3; column-gap: 14px; }
+.group { break-inside: avoid; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px; }
+.group h3 { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.item { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; padding: 7px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.item:first-of-type { border-top: 0; }
+.item input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--her-fill); }
+.item .amt { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; white-space: nowrap; }
+.item .hint { display: block; font-weight: 400; font-size: .8rem; color: var(--muted); }
+.item:has(input:checked) .nm, .item:has(input:checked) .amt { color: var(--muted); text-decoration: line-through; }
+.staples { color: var(--muted); max-width: 75ch; }
+
+/* Правила и расчёт */
+.rules { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.rule { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+.rule ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+.rule li::marker { color: var(--muted); }
+.rule.gv { border-color: var(--her-fill); }
+.swap { list-style: none; padding: 0 !important; }
+.swap li { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 5px; font-variant-numeric: tabular-nums; }
+.swap li:first-child { border-top: 0; }
+.calcs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+table.calc { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem; }
+table.calc td { padding: 6px 0; border-top: 1px solid var(--line); vertical-align: top; }
+table.calc tr:first-child td { border-top: 0; }
+table.calc td:last-child { text-align: right; white-space: nowrap; font-weight: 600; padding-left: 10px; }
+table.calc tr.total td { border-top: 2px solid var(--ink); font-weight: 600; }
+.tablewrap { overflow-x: auto; }
+footer { padding: 30px 0 46px; color: var(--muted); font-size: .9rem; }
+footer p { max-width: 75ch; }
+
+/* Замена продукта */
+.swapinfo { margin: 10px 0 0; color: var(--muted); font-size: .93rem; max-width: 70ch; }
+.swapinfo b { color: var(--ink); }
+.link { font: inherit; color: var(--her); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+.swapbtn {
+  font: inherit; color: inherit; background: none; border: 0; padding: 3px 0; margin: 0; cursor: pointer;
+  display: inline-flex; gap: 7px; align-items: flex-start; text-align: left; min-height: 30px;
+}
+.swapbtn svg { flex: none; width: 16px; height: 16px; margin-top: 4px; color: var(--muted); }
+.swapbtn:hover span, .swapbtn:focus-visible span { text-decoration: underline; text-underline-offset: 2px; }
+.swapbtn:hover svg { color: var(--ink); }
+tr.swapped .swapbtn > span { font-weight: 600; }
+tr.swapped .swapbtn svg { color: var(--her); }
+.was { display: block; font-weight: 400; font-size: .8rem; color: var(--muted); text-decoration: none; }
+.rule.him-b { border-color: var(--him-fill); }
+
+dialog#swapdlg {
+  border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--ink);
+  padding: 18px; width: min(440px, calc(100vw - 32px)); max-height: calc(100% - 32px);
+}
+dialog#swapdlg[open] { display: grid; gap: 10px; }
+dialog#swapdlg::backdrop { background: rgba(20, 15, 28, .55); }
+dialog#swapdlg h3 { font-family: var(--font-display); font-size: 1rem; }
+dialog#swapdlg .muted { font-size: .9rem; }
+.opts { display: grid; gap: 8px; }
+.opt {
+  font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%;
+  display: grid; gap: 2px; padding: 10px 12px; min-height: 52px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+}
+.opt:hover { border-color: var(--ink); }
+.opt[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--card); }
+.opt .on { font-weight: 600; }
+.opt .on em { font-style: normal; font-weight: 400; font-size: .8rem; color: var(--muted); margin-left: 4px; }
+.opt .oa { color: var(--muted); font-size: .92rem; }
+
+.swap li b { white-space: nowrap; }
+
+/* Страница малыша: морозилка с остатками вместо плиток калорий */
+.hero.baby { grid-template-columns: minmax(0, 1fr); }
+.stock { list-style: none; margin: 0; padding: 14px; background: var(--him-fill); color: var(--on-fill); border-radius: 20px; display: grid; gap: 6px; }
+.stock h2 { font-size: 1rem; margin-bottom: 4px; }
+.stock li { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; background: rgba(255,255,255,.14); border-radius: 10px; padding: 6px 10px; font-size: .92rem; }
+.stock ul { margin: 0; padding: 0; display: grid; gap: 5px; }
+.stock b { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.stock li.zero { opacity: .6; }
+@media (min-width: 860px) { .hero.baby { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.warn { margin-top: 16px; border-left: 4px solid var(--her-fill); background: var(--card); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 16px; }
+.warn p { max-width: 75ch; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.step { display: grid; grid-template-columns: 24px 92px minmax(0, 1fr); gap: 4px 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; cursor: pointer; }
+.step input, .eat input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--him-fill); }
+.step .tm { font-weight: 600; color: var(--him); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.step .tx { color: var(--muted); display: block; margin-top: 2px; }
+.step:has(input:checked) { opacity: .6; }
+@media (max-width: 560px) { .step { grid-template-columns: 24px minmax(0, 1fr); } .step .body { grid-column: 2; } }
+.kind { font-size: .78rem; font-weight: 600; border-radius: 99px; padding: 2px 10px; background: var(--him-soft); color: var(--him); }
+.kind.k2 { background: var(--sweet-soft); color: var(--sweet); }
+.kind.k3 { background: var(--her-soft); color: var(--her); }
+.al { font-size: .88rem; color: var(--muted); }
+.days { display: grid; gap: 12px; }
+@media (min-width: 760px) { .days { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.day { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 2px; align-content: start; }
+.day h3 { font-family: var(--font-display); font-size: .95rem; margin-bottom: 4px; }
+.eat { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.eat small { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.eat i { font-style: normal; color: var(--muted); display: block; font-size: .92rem; }
+.eat:has(input:checked) .w { color: var(--muted); text-decoration: line-through; }
+.tomorrow { margin-top: 6px; background: var(--him-soft); border-radius: 10px; padding: 8px 10px; font-size: .9rem; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="hero baby">
+    <div class="hero-text">
+      <span class="eyebrow">Для малышки 9+ месяцев</span>
+      <h1>Три часа готовки, две недели еды</h1>
+      <p class="lede">11 заготовок: каши, еда для ложки и мягкие кусочки для ручек. Без соли, сахара и мёда. Отмечайте съеденное в меню, и остаток в морозилке посчитается сам.</p>
+      <div class="warn">
+        <p><b>Перед первой готовкой.</b> Используйте только продукты, которые малышка уже пробовала. Новые давайте по одному, утром, небольшой порцией. У каждого рецепта подписаны аллергены: молоко, яйцо, глютен, рыба.</p>
+      </div>
+    </div>
+    <div class="stock">
+      <h2>Осталось в морозилке</h2>
+      <ul id="stock"></ul>
+    </div>
+  </div>
+</header>
+<nav class="nav" aria-label="Разделы"><div class="wrap">
+  <a href="#cook">Готовка</a><a href="#recipes">Рецепты</a><a href="#menu">Меню</a><a href="#shopping">Покупки</a><a href="#rules">Правила</a>
+</div></nav>
+<main class="wrap">
+  <section id="cook" aria-labelledby="h-cook">
+    <div class="sec-head"><h2 id="h-cook">План готовки на 3 часа</h2>
+      <p>Нужны духовка, 4 конфорки, 2–3 противня, тёрка и блендер. С вечера купите продукты и переложите мясо и рыбу размораживаться в холодильник. Время рассчитано на то, что с малышкой в это время кто-то есть.</p></div>
+    <ol class="steps" id="plan"></ol>
+    <p class="swapinfo"><b>Не успеваете?</b> Пропустите оладушки и гречневую кашу: это минус 25 минут. Вместо них дайте обычную овсянку и йогурт с фруктами.</p>
+  </section>
+  <section id="recipes" aria-labelledby="h-recipes">
+    <div class="sec-head"><h2 id="h-recipes">Рецепты</h2><p>Вес продуктов указан сырой и уже очищенный.</p></div>
+    <div class="meals" id="recipelist"></div>
+  </section>
+  <section id="menu" aria-labelledby="h-menu">
+    <div class="sec-head"><h2 id="h-menu">Меню на 14 дней</h2>
+      <p>Грудное молоко остаётся по требованию, еда его дополняет. Порции примерные: малышка сама решает, сколько съесть, доедать не нужно. День 1 наступает на следующий день после готовки: порции на него не замораживайте, а оставьте в холодильнике.</p></div>
+    <div class="shop-tools"><button type="button" class="btn ghost" id="again">Начать две недели заново</button><span class="status" id="againstatus" role="status"></span></div>
+    <div class="days" id="days14"></div>
+  </section>
+  <section id="shopping" aria-labelledby="h-shopping">
+    <div class="sec-head"><h2 id="h-shopping">Список продуктов</h2><p>Первые группы нужны ко дню готовки. Свежее докупайте по ходу двух недель.</p></div>
+    <div class="shop-tools"><button type="button" class="btn" id="copy">Скопировать список</button><span class="status" id="copystatus" role="status"></span></div>
+    <div class="groups" id="groups"></div>
+  </section>
+  <section id="rules" aria-labelledby="h-rules">
+    <div class="sec-head"><h2 id="h-rules">Правила</h2></div>
+    <div class="rules">
+      <div class="rule"><h3>Как заморозить</h3><ul>
+        <li>Горячее разложите тонким слоем. В морозилку оно должно попасть не позже чем через 2 часа после готовки.</li>
+        <li>Кусочки сначала заморозьте на доске в один слой, через 2 часа пересыпьте в пакет. Тогда они не слипнутся.</li>
+        <li>Каши и рагу удобно морозить в силиконовых формах или баночках по 120–130 г.</li>
+        <li>Подпишите блюдо и дату. Храните при −18 °C до 1–2 месяцев.</li></ul></div>
+      <div class="rule"><h3>Как разогреть</h3><ul>
+        <li>Вечером переложите еду на завтра в холодильник. На столе не размораживайте.</li>
+        <li>Размороженное съешьте в течение суток.</li>
+        <li>Прогрейте до горячего насквозь, перемешайте, остудите до тёплого и попробуйте сами.</li>
+        <li>Замороженную малину доведите до кипения на минуту, остудите и разомните.</li>
+        <li>Кашу разбавьте водой или молоком: после заморозки она густеет.</li>
+        <li>Второй раз не замораживайте и не разогревайте. То, что осталось в тарелке, выбросьте.</li></ul></div>
+      <div class="rule gv"><h3>Чего нельзя до года</h3><ul>
+        <li><b>Мёд</b> в любом виде, даже в выпечке: риск ботулизма.</li>
+        <li>Соль, сахар, соевый соус, бульонные кубики.</li>
+        <li>Шинка, слабосолёная рыба, брынза и другое солёное со взрослого стола.</li>
+        <li>Коровье молоко как питьё и сок. В кашах и выпечке молоко можно, пить давайте воду.</li>
+        <li>Сырая рыба, мясо и яйца с жидким желтком.</li></ul></div>
+      <div class="rule gv"><h3>Чтобы не подавилась</h3><ul>
+        <li>Любой кусочек должен легко раздавливаться двумя пальцами.</li>
+        <li>Виноград, черри и крупные ягоды режьте вдоль на четыре части.</li>
+        <li>Не давайте целые орехи, попкорн, сырое яблоко и сырую морковь.</li>
+        <li>Малышка ест только сидя и только рядом со взрослым.</li>
+        <li>Давиться с кашлем и звуком бывает нормально. Если малышка не может дышать, кашлять или плакать, сразу оказывайте первую помощь и вызывайте скорую.</li></ul></div>
+      <div class="rule"><h3>Аллергия</h3><ul>
+        <li>Новый продукт давайте отдельно от других новых и наблюдайте 2–3 дня.</li>
+        <li>Сыпь, рвота или понос после еды: уберите продукт и позвоните педиатру.</li>
+        <li>Отёк лица или языка, хрипы, резкая вялость: сразу вызывайте скорую.</li>
+        <li>При сильной экземе или уже известной аллергии обсудите меню с врачом заранее.</li></ul></div>
+      <div class="rule"><h3>Почему такой набор</h3><ul>
+        <li>В этом возрасте важнее всего железо. Поэтому каждый день есть мясо или рыба, а ещё чечевица, гречка и яйца.</li>
+        <li>Рыба стоит дважды в неделю.</li>
+        <li>Кусочки и каша чередуются в течение дня: малышка учится жевать и точно наедается.</li>
+        <li>Витамин D и железо в каплях назначает педиатр, едой их план не заменяет.</li></ul></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><p>План составлен по общим рекомендациям для детей с 9 месяцев и не заменяет консультацию педиатра. Источники правил: NHS, CDC, FDA и FoodSafety.gov.</p></footer>
+<script>
+// Заготовки для малышки 9+ месяцев: рецепты, меню на 14 дней, план готовки.
+// Без соли, сахара и мёда. al — аллергены в составе.
+// ing: [продукт, граммы]; make — сколько выходит; per — сколько на один приём пищи.
+const P = {
+  beef: ['Фарш говяжий нежирный', 'meat'], turkey: ['Фарш из индейки', 'meat'], chicken: ['Филе куриного бедра', 'meat'],
+  trout: ['Форель свежая или замороженная, филе (не солёная)', 'meat'],
+  egg: ['Яйца', 'dairy', 55], milk: ['Молоко', 'dairy'], curd: ['Творог 5–9% без добавок', 'dairy'], mozz: ['Моцарелла', 'dairy'],
+  oats: ['Овсяные хлопья', 'grain'], buck: ['Гречка', 'grain'], millet: ['Пшено', 'grain'], bulgur: ['Булгур мелкий', 'grain'],
+  lentil: ['Красная чечевица', 'grain'], semolina: ['Манная крупа', 'grain'],
+  potato: ['Картофель', 'veg'], carrot: ['Морковь', 'veg'], zucchini: ['Кабачок', 'veg'], onion: ['Лук', 'veg'],
+  batat: ['Батат', 'veg'], cauli: ['Цветная капуста', 'veg'], pumpkin: ['Тыква', 'veg'], pepper: ['Болгарский перец', 'veg'],
+  apple: ['Яблоки', 'fruit'], pear: ['Груши мягкие', 'fruit'], banana: ['Бананы (вес без кожуры)', 'fruit'],
+  passata: ['Томатная пассата без соли', 'pantry'], oil: ['Масло оливковое', 'pantry'],
+};
+const PCATS = [['meat', 'Мясо и рыба'], ['dairy', 'Молочное и яйца'], ['grain', 'Крупы'], ['veg', 'Овощи'], ['fruit', 'Фрукты'], ['pantry', 'Бакалея']];
+
+const R = {
+  O: { n: 'Овсянка с яблоком и корицей', kind: 'Каша', make: 4, per: 1, unit: 'порц.', size: 'порция около 120 г', al: ['молоко', 'глютен'],
+    ing: [['oats', 80], ['milk', 250], ['apple', 200]],
+    how: 'Хлопья варить в молоке и 200 мл воды 7 минут. Яблоко очистить, натереть, добавить за 4 минуты до конца вместе с щепоткой корицы. Каша должна быть густой: при разогреве её разбавляют.' },
+  G: { n: 'Гречневая каша с грушей', kind: 'Каша', make: 3, per: 1, unit: 'порц.', size: 'порция около 120 г', al: ['молоко'],
+    ing: [['buck', 80], ['milk', 100], ['pear', 150]],
+    how: 'Гречку варить в 250 мл воды 15 минут, влить молоко, прогреть 3 минуты. Добавить грушу без кожуры и размять вилкой или пару раз нажать блендером, чтобы остались мягкие комочки.' },
+  M: { n: 'Пшённая каша с тыквой', kind: 'Каша', make: 3, per: 1, unit: 'порц.', size: 'порция около 120 г', al: ['молоко'],
+    ing: [['millet', 70], ['milk', 100], ['pumpkin', 200]],
+    how: 'Пшено промыть кипятком, чтобы не горчило. Варить в 250 мл воды 20 минут, влить молоко, добавить запечённую тыкву и размять вилкой.' },
+  B: { n: 'Рагу с говядиной и чечевицей', kind: 'Ложкой', make: 7, per: 1, unit: 'порц.', size: 'порция около 130 г', al: [],
+    ing: [['beef', 300], ['lentil', 60], ['potato', 200], ['carrot', 100], ['zucchini', 150], ['onion', 40], ['passata', 150], ['oil', 10]],
+    how: 'Лук и тёртую морковь прогреть на масле 3 минуты, добавить фарш и разбить лопаткой на мелкие крошки, 5 минут. Всыпать чечевицу, тёртый кабачок, влить пассату и 250 мл воды, тушить 25 минут. Вмешать половину варёного картофеля, слегка размяв.' },
+  C: { n: 'Мягкий булгур с курицей и овощами', kind: 'Ложкой', make: 6, per: 1, unit: 'порц.', size: 'порция около 130 г', al: ['глютен'],
+    ing: [['chicken', 250], ['bulgur', 90], ['carrot', 100], ['zucchini', 150], ['onion', 40], ['oil', 10]],
+    how: 'Курицу нарезать очень мелко, до 5 мм, прогреть с луком и тёртой морковью 5 минут. Добавить тёртый кабачок, булгур и 400 мл воды, тушить под крышкой 25 минут, пока всё не станет совсем мягким.' },
+  T: { n: 'Тефтельки из индейки с кабачком', kind: 'Кусочками', make: 20, per: 3, unit: 'шт', size: '20 штук размером с грецкий орех', al: ['яйцо', 'глютен'],
+    ing: [['turkey', 350], ['zucchini', 100], ['onion', 30], ['oats', 30], ['egg', 55]],
+    how: 'Кабачок натереть и отжать, лук натереть. Смешать с фаршем, яйцом и молотыми хлопьями. Скатать 20 шариков, слегка приплюснуть. Запекать при 190 °C 18–20 минут, внутри не должно быть розового. Малышке давать разломанными на 2–4 части.' },
+  F: { n: 'Рыбные котлетки из форели', kind: 'Кусочками', make: 10, per: 2, unit: 'шт', size: '10 штук', al: ['рыба', 'глютен'],
+    ing: [['trout', 250], ['potato', 200], ['oats', 20], ['oil', 5]],
+    how: 'Филе прощупать пальцами и вынуть все кости, снять кожу, мелко порубить. Смешать со второй половиной варёного картофеля и молотыми хлопьями, слепить продолговатые котлетки. Запекать при 190 °C 15–18 минут.' },
+  E: { n: 'Омлетные маффины с перцем', kind: 'Кусочками', make: 8, per: 2, unit: 'шт', size: '8 штук в формочках для маффинов', al: ['яйцо', 'молоко'],
+    ing: [['egg', 220], ['pepper', 60], ['mozz', 40], ['milk', 40]],
+    how: 'Перец нарезать очень мелко и прогреть 2 минуты в микроволновке, чтобы стал мягким. Взбить яйца с молоком, добавить перец и тёртую моцареллу, разлить по формочкам. Запекать при 180 °C 18–20 минут, пока середина полностью не схватится.' },
+  S: { n: 'Банановые сырнички без сахара', kind: 'Кусочками', make: 12, per: 3, unit: 'шт', size: '12 штук', al: ['молоко', 'яйцо', 'глютен'],
+    ing: [['curd', 300], ['egg', 55], ['semolina', 40], ['banana', 80]],
+    how: 'Всё размять вилкой, оставить на 10 минут, чтобы манка набухла. Слепить палочки, удобные для ладошки. Запекать при 180 °C 20 минут.' },
+  P: { n: 'Банановые оладушки', kind: 'Кусочками', make: 14, per: 3, unit: 'шт', size: '14 штук', al: ['яйцо', 'глютен'],
+    ing: [['banana', 200], ['egg', 110], ['oats', 100]],
+    how: 'Хлопья смолоть, банан размять, смешать с яйцами, оставить на 5 минут. Выложить ложкой на бумагу для выпечки. Запекать при 180 °C 12 минут.' },
+  V: { n: 'Мягкие овощные палочки', kind: 'Кусочками', make: 12, per: 1, unit: 'порц.', size: 'порция 4–5 палочек: батат, морковь, цветная капуста', al: [],
+    ing: [['batat', 400], ['carrot', 250], ['cauli', 300], ['oil', 10]],
+    how: 'Батат брусочками с палец запечь при 200 °C 25–30 минут. Морковь брусочками и соцветия капусты варить 12–15 минут. Готовый овощ легко раздавливается двумя пальцами.' },
+};
+
+// День: завтрак, обед, перекус, ужин. d — что достать из морозилки, x — что добавить свежего.
+const DAYS14 = [
+  [['O'], 'размятая малина', ['B'], '', 'Авокадо полосками', ['S'], 'мягкая груша ломтиками'],
+  [['G'], '', ['C'], '', 'Йогурт с размятой малиной', ['T', 'V'], ''],
+  [['P'], 'йогурт, чтобы макать', ['F', 'V'], '', 'Мягкая груша ломтиками', ['B'], ''],
+  [['M'], '', ['T', 'V'], '', 'Йогурт с бананом', ['P'], 'размятая малина'],
+  [['E'], 'полоска хлеба', ['B'], '', 'Хлеб с тонким слоем авокадо', ['F', 'V'], ''],
+  [['O'], 'банан', ['C'], '', 'Мягкая хурма без кожуры', ['E', 'V'], ''],
+  [['G'], '', ['T', 'V'], '', 'Банан, разделённый вдоль', ['S'], 'йогурт, чтобы макать'],
+  [['M'], '', ['B'], '', 'Авокадо полосками', ['T', 'V'], ''],
+  [['P'], 'йогурт, чтобы макать', ['F', 'V'], '', 'Йогурт с размятой грушей', ['C'], ''],
+  [['O'], 'размятая малина', ['C'], '', 'Банан, разделённый вдоль', ['B'], ''],
+  [['G'], '', ['B'], '', 'Йогурт с размятой малиной', ['S'], 'мягкая груша ломтиками'],
+  [['E'], 'полоска хлеба', ['F', 'V'], '', 'Хлеб с творогом', ['T', 'V'], ''],
+  [['M'], '', ['C'], '', 'Мягкая хурма без кожуры', ['E', 'V'], ''],
+  [['O'], 'банан', ['T', 'V'], '', 'Йогурт с бананом', ['P'], 'размятая малина'],
+];
+
+const FRESH = [
+  ['Йогурт натуральный без сахара', '700 г, в два захода'], ['Авокадо', '2 шт'], ['Бананы для перекусов', '4 шт'],
+  ['Груши мягкие для перекусов', '3 шт'], ['Хурма спелая', '2 шт'], ['Малина замороженная', '250 г'],
+  ['Хлеб цельнозерновой', 'несколько ломтиков'], ['Творог для бутерброда', '50 г'],
+];
+
+// [начало, конец в минутах, заголовок, что делаем]
+const PLAN = [
+  [0, 10, 'Картофель и духовка', 'Включить духовку на 200 °C. Картофель (400 г) очистить, нарезать кубиком и поставить вариться на 20 минут.'],
+  [10, 20, 'Батат и тыква в духовку', 'Батат брусочками и тыкву кубиками смешать с маслом, выложить на один противень. Запекать 25–30 минут.'],
+  [20, 35, 'Все овощи сразу', 'Кабачок (400 г) и морковь (200 г) натереть, лук порубить. Остальную морковь нарезать брусочками и варить вместе с цветной капустой 12–15 минут.'],
+  [35, 55, 'Рагу и булгур в двух кастрюлях', 'Поставить рагу с говядиной и булгур с курицей. Дальше они тушатся сами. Достать батат и тыкву, слить морковь и капусту, разложить остывать.'],
+  [55, 75, 'Тефтельки и рыбные котлетки', 'Слепить тефтельки и котлетки на два противня. Духовка 190 °C, 15–20 минут. После сырого мяса и рыбы вымыть руки, доску и нож.'],
+  [75, 100, 'Три каши', 'Рагу и булгур снять и разложить тонким слоем в широкие формы, чтобы быстрее остыли. На освободившихся конфорках сварить овсянку, гречку и пшено. Достать противни.'],
+  [100, 120, 'Сырнички, маффины, оладушки', 'Замесить три миски подряд. Сырнички и маффины отправить в духовку на 180 °C, 20 минут.'],
+  [120, 145, 'Фасуем остывшее', 'Рагу, булгур, каши и овощи разложить по порциям и сразу убрать в морозилку. Оладушки в духовку на 12 минут, когда выйдут сырнички.'],
+  [145, 180, 'Остальное и уборка', 'Тефтельки, котлетки, сырнички, маффины и оладушки выложить на доску в один слой и заморозить. Подписать дату, вымыть посуду.'],
+];
+if (typeof module !== 'undefined') module.exports = { P, PCATS, R, DAYS14, FRESH, PLAN };
+
+</script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const load = () => { try { return JSON.parse(localStorage.getItem('baby:v1')) || {}; } catch (e) { return {}; } };
+  const st = load();
+  const save = () => { try { localStorage.setItem('baby:v1', JSON.stringify(st)); } catch (e) { /* без хранилища просто не запоминаем */ } };
+  const box = (k) => `<input type="checkbox" id="c-${k}" data-k="${k}"${st[k] ? ' checked' : ''}>`;
+  const clock = (m) => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+  const SL = [['Завтрак', 0, 1], ['Обед', 2, 3], ['Ужин', 5, 6]];
+  const KC = { 'Каша': '', 'Ложкой': 'k2', 'Кусочками': 'k3' };
+  const word = (r) => r.per + ' ' + r.unit;
+  const amount = (id, g) => P[id][2] ? Math.ceil(g / P[id][2]) + ' шт' : g + (id === 'milk' ? ' мл' : ' г');
+  const up = (g) => Math.ceil(g / 50) * 50;
+
+  $('#plan').innerHTML = PLAN.map((p, i) => `<li><label class="step">${box('p' + i)}<span class="tm">${clock(p[0])}–${clock(p[1])}</span><span class="body"><b>${p[2]}</b><span class="tx">${p[3]}</span></span></label></li>`).join('');
+
+  $('#recipelist').innerHTML = Object.keys(R).map((k) => { const r = R[k];
+    return `<article class="meal"><div class="tags"><span class="kind ${KC[r.kind]}">${r.kind}</span><span class="badge">${r.make} ${r.unit}</span></div><h3>${r.n}</h3>` +
+      `<p class="al">Выход: ${r.size}. ${r.al.length ? 'Аллергены: ' + r.al.join(', ') + '.' : 'Без частых аллергенов.'}</p>` +
+      `<table class="ing"><tbody>${r.ing.map((x) => `<tr><td>${P[x[0]][0]}</td><td class="a">${amount(x[0], x[1])}</td></tr>`).join('')}</tbody></table>` +
+      `<details open><summary>Как готовить</summary><p>${r.how}</p></details></article>`; }).join('');
+
+  const dishes = (ids) => ids.map((k) => R[k].n + (R[k].unit === 'шт' ? ', ' + word(R[k]) : '')).join(' + ');
+  $('#days14').innerHTML = DAYS14.map((d, i) => {
+    const m = SL.map(([t, a, b], j) => `<label class="eat">${box('d' + i + '-' + j)}<span><small>${t}</small><span class="w">${dishes(d[a])}</span>${d[b] ? `<i>свежее: ${d[b]}</i>` : ''}</span></label>`);
+    const snack = `<div class="eat" style="cursor:default"><span></span><span><small>Перекус</small><span>${d[4]}</span></span></div>`;
+    const nx = DAYS14[i + 1], c = {};
+    if (nx) [...nx[0], ...nx[2], ...nx[5]].forEach((k) => { c[k] = (c[k] || 0) + R[k].per; });
+    const tm = nx ? `<p class="tomorrow"><b>Вечером достать на завтра:</b> ${Object.keys(c).map((k) => R[k].n.toLowerCase() + ', ' + c[k] + ' ' + R[k].unit).join('; ')}</p>` : '';
+    return `<article class="day"><h3>День ${i + 1}</h3>${m[0]}${m[1]}${snack}${m[2]}${tm}</article>`;
+  }).join('');
+
+  function stock() {
+    const left = {}; Object.keys(R).forEach((k) => { left[k] = R[k].make; });
+    DAYS14.forEach((d, i) => SL.forEach(([, a], j) => { if (st['d' + i + '-' + j]) d[a].forEach((k) => { left[k] -= R[k].per; }); }));
+    $('#stock').innerHTML = Object.keys(R).map((k) => `<li${left[k] <= 0 ? ' class="zero"' : ''}><span>${R[k].n}</span><b>${left[k]} ${R[k].unit}</b></li>`).join('');
+  }
+  stock();
+
+  const sum = {}; Object.values(R).forEach((r) => r.ing.forEach(([i, g]) => { sum[i] = (sum[i] || 0) + g; }));
+  const groups = PCATS.map(([c, t]) => [t, Object.keys(sum).filter((i) => P[i][1] === c).map((i) => [P[i][0], P[i][2] || i === 'oil' ? amount(i, sum[i]) : up(sum[i]) + (i === 'milk' ? ' мл' : ' г')])]);
+  groups.push(['Свежее по ходу', FRESH]);
+  $('#groups').innerHTML = groups.map(([t, items], g) => `<div class="group"><h3>${t}</h3>${items.map((x, i) => `<label class="item">${box('s' + g + '-' + i)}<span class="nm">${x[0]}</span><span class="amt">${x[1]}</span></label>`).join('')}</div>`).join('');
+
+  document.addEventListener('change', (e) => { const k = e.target.dataset && e.target.dataset.k; if (!k) return; if (e.target.checked) st[k] = 1; else delete st[k]; save(); stock(); });
+  $('#again').addEventListener('click', () => {
+    Object.keys(st).forEach((k) => delete st[k]); save();
+    document.querySelectorAll('input[data-k]').forEach((x) => { x.checked = false; }); stock();
+    $('#againstatus').textContent = 'Все галочки сняты, морозилка снова полная.';
+  });
+  $('#copy').addEventListener('click', () => {
+    const t = groups.map(([n, it]) => n + ':\n' + it.map((x) => '• ' + x[0] + ': ' + x[1]).join('\n')).join('\n\n');
+    const done = (ok) => { $('#copystatus').textContent = ok ? 'Список скопирован.' : 'Не получилось скопировать. Выделите список вручную.'; };
+    try { navigator.clipboard.writeText(t).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+  });
+})();
+</script>
+</body>
+</html>
